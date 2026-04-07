@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Janapriya Multi Speciality Hospital</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--primary:#005ca8;--primary-dark:#003f78;--accent:#e8352b;--light-bg:#f4f8fc;--text:#333;--muted:#666;--border:#dde6f0}
+body{font-family:'Poppins',sans-serif;color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+ul{list-style:none}
+.page{display:none}.page.active{display:block}
+
+/* TOPBAR */
+.topbar{background:var(--primary-dark);color:#cde;font-size:12.5px;padding:6px 0}
+.topbar .inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.topbar a{color:#cde}.topbar a:hover{color:#fff}
+.topbar .right{display:flex;gap:18px;align-items:center}
+
+/* NAV */
+nav{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.10);position:sticky;top:0;z-index:999}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-wrap img{height:52px}
+.nav-links{display:flex;list-style:none;gap:4px;align-items:center}
+.nav-links>li{position:relative}
+.nav-links>li>a{display:block;padding:8px 13px;font-size:13.5px;font-weight:500;color:var(--text);border-radius:4px;transition:color .2s}
+.nav-links>li>a:hover{color:var(--primary)}
+
+/* MEGA DROPDOWN - exactly like real website */
+.nav-links>li:hover>.dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown{
+  display:block;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-10px);
+  transition:opacity .25s ease, transform .25s ease, visibility .25s;
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%) translateY(-10px);
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  min-width:340px;
+  box-shadow:0 8px 32px rgba(0,0,0,.14);
+  z-index:100;
+  padding:8px 0;
+}
+.nav-links>li:hover>.dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%) translateY(0);
+}
+.dropdown li a{display:flex;align-items:center;gap:8px;padding:9px 20px;font-size:13px;color:var(--text);border-bottom:1px solid #f0f4f8;transition:background .2s,color .2s}
+.dropdown li:last-child a{border-bottom:none}
+.dropdown li a:hover{background:var(--light-bg);color:var(--primary)}
+.dropdown li a::before{content:'›';color:var(--primary);font-size:16px;line-height:1;font-weight:700}
+
+/* MEGA MENU for Specialities */
+.mega-dropdown{
+  display:block;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-10px);
+  transition:opacity .28s ease, transform .28s ease, visibility .28s;
+  position:fixed;
+  top:70px;
+  left:0;
+  width:100%;
+  background:#fff;
+  border-top:3px solid var(--primary);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 12px 40px rgba(0,0,0,.15);
+  z-index:998;
+  padding:28px 0;
+}
+.nav-links>li:hover>.mega-dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+.mega-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 30px;}
+.mega-inner a{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:13px;color:var(--text);border-radius:4px;transition:background .2s,color .2s;white-space:nowrap}
+.mega-inner a::before{content:'›';color:var(--primary);font-size:16px;font-weight:700;flex-shrink:0}
+.mega-inner a:hover{background:var(--light-bg);color:var(--primary)}
+
+.nav-btns{display:flex;gap:10px}
+.btn-emergency{background:var(--accent);color:#fff;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:600}
+.btn-appointment{background:var(--primary);color:#fff;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:600}
+.btn-emergency:hover,.btn-appointment:hover{opacity:.85}
+.hamburger{display:none;background:none;border:none;cursor:pointer;font-size:24px;color:var(--primary)}
+
+/* IMAGE CLARITY — 100% sharp, no blur on any image */
+img{image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
+.spec-card .img-wrap img{filter:none!important;opacity:1!important;image-rendering:high-quality}
+.doctor-card-big .doc-img{filter:none!important;opacity:1!important;image-rendering:high-quality}
+.spec-card:hover .img-wrap img{transform:scale(1.06);filter:none!important;opacity:1!important}
+
+/* VIDEO HERO */
+.hero-video-wrap{position:relative;width:100%;height:520px;overflow:hidden;background:#002a50}
+.hero-video-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-video-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,20,55,.45) 40%,rgba(0,20,55,.12));z-index:1}
+.hero-video-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:0 80px}
+.hero-video-text{max-width:620px}
+.hero-video-text h1{font-family:'Playfair Display',serif;font-size:42px;color:#fff;line-height:1.25;margin-bottom:16px;text-shadow:0 2px 16px rgba(0,0,0,.45);animation:fadeUp .9s ease both}
+.hero-video-text p{color:#cde;font-size:15px;margin-bottom:28px;line-height:1.7;animation:fadeUp .9s .15s ease both}
+.hero-video-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .9s .3s ease both}
+.hero-video-btns a{display:inline-block;padding:13px 30px;border-radius:4px;font-weight:600;font-size:14px;transition:opacity .2s,transform .2s}
+.hero-video-btns a:hover{opacity:.88;transform:translateY(-2px)}
+.btn-hvprimary{background:var(--accent);color:#fff}
+.btn-hvsecondary{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.video-mute-btn{position:absolute;bottom:22px;right:22px;z-index:3;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;backdrop-filter:blur(4px);transition:background .2s}
+.video-mute-btn:hover{background:rgba(255,255,255,.32)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* QUICK LINKS */
+.quick-links{background:var(--primary);display:flex;justify-content:center;flex-wrap:wrap}
+.quick-links a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 36px;color:#fff;font-size:13px;font-weight:500;border-right:1px solid rgba(255,255,255,.15);transition:background .2s}
+.quick-links a:last-child{border-right:none}
+.quick-links a:hover{background:rgba(255,255,255,.12)}
+.quick-links a i{font-size:28px}
+
+/* GENERAL */
+section{padding:70px 0}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.section-title{text-align:center;margin-bottom:46px}
+.section-title .pre{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.section-title h2{font-family:'Playfair Display',serif;font-size:34px;color:var(--primary-dark)}
+.section-title p{color:var(--muted);margin-top:10px;font-size:14.5px;max-width:620px;margin-left:auto;margin-right:auto;line-height:1.7}
+.page-banner{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 100%);color:#fff;padding:60px 0 50px;position:relative;overflow:hidden}
+.page-banner::after{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.04)}
+.page-banner h1{font-family:'Playfair Display',serif;font-size:38px;margin-bottom:10px}
+.page-banner .breadcrumb{font-size:13px;opacity:.8;display:flex;gap:8px;align-items:center}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-images{position:relative;min-height:350px}
+.about-images .img1{width:75%;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.12);filter:none;image-rendering:auto}
+.about-images .img2{width:55%;position:absolute;bottom:-30px;right:0;border:5px solid #fff;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.12);filter:none;image-rendering:auto}
+.exp-badge{position:absolute;top:20px;right:-10px;background:var(--accent);color:#fff;padding:14px 20px;border-radius:8px;text-align:center;font-weight:700;box-shadow:0 4px 16px rgba(232,53,43,.3)}
+.exp-badge span{display:block;font-size:32px;line-height:1}
+.exp-badge small{font-size:12px;font-weight:400}
+.about-text .pre{font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.about-text h2{font-family:'Playfair Display',serif;font-size:32px;color:var(--primary-dark);margin-bottom:14px}
+.about-text p{color:var(--muted);line-height:1.85;margin-bottom:18px;font-size:14.5px}
+.about-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-bottom:28px}
+.about-list li{font-size:13.5px;color:var(--text);display:flex;align-items:center;gap:8px}
+.about-list li::before{content:'✓';color:var(--primary);font-weight:700;font-size:15px}
+.btn-primary{display:inline-block;background:var(--primary);color:#fff;padding:13px 30px;border-radius:4px;font-weight:600;font-size:14px;transition:background .2s;border:none;cursor:pointer;font-family:'Poppins',sans-serif}
+.btn-primary:hover{background:var(--primary-dark)}
+
+/* SPEC GRID */
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:10px}
+.spec-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;text-align:center;transition:transform .3s,box-shadow .3s;cursor:pointer}
+.spec-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,60,120,.12)}
+.spec-card .img-wrap{position:relative;height:130px;overflow:hidden;background:var(--light-bg);display:flex;align-items:center;justify-content:center}
+.spec-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;filter:none;image-rendering:auto;opacity:1}
+.spec-card:hover .img-wrap img{transform:scale(1.06)}
+.spec-card .spec-icon{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,92,168,.3)}
+.spec-card .spec-icon img{width:20px;height:20px;object-fit:contain;filter:brightness(10)}
+.spec-card h4{padding:24px 10px 14px;font-size:12px;font-weight:600;color:var(--primary-dark);line-height:1.4}
+
+/* STATS */
+.stats-section{background:var(--primary);padding:50px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.stat-item{color:#fff}
+.stat-item i{font-size:34px;margin-bottom:10px;opacity:.8;display:block}
+.stat-item h3{font-family:'Playfair Display',serif;font-size:46px;font-weight:700;line-height:1;margin-bottom:8px}
+.stat-item p{font-size:13.5px;opacity:.85;font-weight:500}
+
+/* TESTIMONIALS */
+.testi-wrap{overflow:hidden}
+.testi-track{display:flex;gap:24px;transition:transform .6s ease}
+.testi-card{min-width:calc(50% - 12px);background:var(--light-bg);border-radius:12px;padding:28px;border-left:4px solid var(--primary)}
+.testi-card p{font-size:13.5px;line-height:1.85;color:var(--muted);margin-bottom:18px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-avatar{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
+.testi-author h5{font-size:14.5px;font-weight:600;color:var(--primary-dark)}
+.testi-author small{font-size:12px;color:var(--muted)}
+.stars{color:#f5a623;font-size:12px;margin-top:3px}
+.testi-nav{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.testi-dot{width:10px;height:10px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:background .3s}
+.testi-dot.active{background:var(--primary)}
+
+/* DOCTORS */
+.doctor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.doctor-card-big{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.doctor-card-big:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,60,120,.12)}
+.doctor-card-big .doc-img{width:100%;height:280px;object-fit:cover;object-position:top center;background:#eef3f8;display:block;image-rendering:auto;filter:none;}
+.doctor-card-big .doc-body{padding:18px}
+.doctor-card-big h4{font-size:15px;font-weight:700;color:var(--primary-dark);margin-bottom:4px}
+.doctor-card-big .role{font-size:12.5px;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.doctor-card-big .qual{font-size:12px;color:var(--primary);font-weight:600;margin-bottom:8px}
+.doctor-card-big .spec-tag{display:inline-block;background:var(--light-bg);color:var(--primary-dark);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid var(--border)}
+.doctor-card-big .doc-book{display:block;margin-top:14px;text-align:center;background:var(--primary);color:#fff;padding:9px;border-radius:6px;font-size:13px;font-weight:600;transition:background .2s}
+.doctor-card-big .doc-book:hover{background:var(--primary-dark)}
+
+/* FIND FILTER */
+.find-filter{background:#fff;border-radius:12px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,.08);margin-bottom:36px}
+.find-filter-row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.find-filter-row .fg{flex:1;min-width:200px}
+.find-filter-row label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--text)}
+.find-filter-row select{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:6px;font-size:13.5px;font-family:'Poppins',sans-serif;color:var(--text);background:#fff}
+.find-filter-row button{background:var(--primary);color:#fff;padding:11px 28px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;white-space:nowrap;transition:background .2s}
+.find-filter-row button:hover{background:var(--primary-dark)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:50px}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--primary-dark);margin-bottom:20px}
+.contact-info p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:24px}
+.contact-detail{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.contact-detail .icon-box{width:44px;height:44px;border-radius:8px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-detail .icon-box i{color:#fff;font-size:17px}
+.contact-detail h5{font-size:13px;font-weight:600;color:var(--primary-dark);margin-bottom:4px}
+.contact-detail p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.contact-detail a{color:var(--muted)}.contact-detail a:hover{color:var(--primary)}
+.contact-form{background:#fff;border-radius:12px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.contact-form h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--primary-dark);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--text);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:6px;font-size:13.5px;font-family:'Poppins',sans-serif;color:var(--text);transition:border .2s;background:#fff}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary)}
+.form-group textarea{height:110px;resize:vertical}
+.form-submit{width:100%;background:var(--primary);color:#fff;padding:13px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:background .2s}
+.form-submit:hover{background:var(--primary-dark)}
+.success-msg{display:none;background:#e8f5e9;color:#2e7d32;padding:12px 16px;border-radius:6px;font-size:13.5px;margin-top:14px;border-left:4px solid #2e7d32}
+.map-wrapper{border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1);margin-top:36px}
+.map-wrapper iframe{width:100%;height:320px;border:0;display:block}
+
+/* EMPANELMENTS */
+.emp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.emp-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:28px 20px;text-align:center;transition:transform .3s,box-shadow .3s}
+.emp-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.emp-card .emp-img{width:60px;height:60px;margin:0 auto 14px;object-fit:contain}
+.emp-card i{font-size:40px;color:var(--primary);margin-bottom:14px;display:block}
+.emp-card h4{font-size:14px;font-weight:600;color:var(--primary-dark);margin-bottom:8px}
+.emp-card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* APPOINTMENT */
+.appt-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.appt-info{background:var(--primary);color:#fff;border-radius:12px;padding:36px}
+.appt-info h3{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px}
+.appt-info p{opacity:.85;font-size:14px;line-height:1.8;margin-bottom:24px}
+.appt-info ul li{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:13.5px;opacity:.9}
+.appt-info ul li i{margin-top:3px;font-size:16px;color:rgba(255,255,255,.7);min-width:16px}
+.appt-form{background:#fff;border-radius:12px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.appt-form h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--primary-dark);margin-bottom:24px}
+
+/* SPEC DETAIL */
+.spec-detail-grid{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.spec-sidebar{background:var(--light-bg);border-radius:10px;overflow:hidden}
+.spec-sidebar h4{background:var(--primary);color:#fff;padding:16px 20px;font-size:15px}
+.spec-sidebar ul{padding:10px 0}
+.spec-sidebar ul li a{display:block;padding:11px 20px;font-size:13px;color:var(--text);border-bottom:1px solid var(--border);transition:all .2s}
+.spec-sidebar ul li a:hover,.spec-sidebar ul li a.active{background:var(--primary);color:#fff;padding-left:26px}
+.spec-content h2{font-family:'Playfair Display',serif;font-size:30px;color:var(--primary-dark);margin-bottom:16px}
+.spec-content p{color:var(--muted);font-size:14.5px;line-height:1.85;margin-bottom:16px}
+.spec-content h3{font-size:19px;font-weight:600;color:var(--primary-dark);margin:24px 0 12px}
+.spec-content ul{margin-left:20px;margin-bottom:16px}
+.spec-content ul li{font-size:14px;color:var(--muted);margin-bottom:8px;padding-left:8px}
+.spec-content ul li::before{content:'•';color:var(--primary);font-weight:700;margin-right:8px}
+.spec-img{width:100%;height:240px;object-fit:cover;border-radius:10px;margin-bottom:24px}
+
+/* HEALTH PACKAGES */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pkg-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pkg-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(0,60,120,.1)}
+.pkg-card .pkg-head{color:#fff;padding:24px;text-align:center}
+.pkg-card .pkg-head h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:4px}
+.pkg-card .pkg-head p{font-size:13px;opacity:.8}
+.pkg-card .pkg-price{font-size:32px;font-weight:700;text-align:center;padding:16px 0 0}
+.pkg-card .pkg-price small{font-size:14px;font-weight:400}
+.pkg-card ul{padding:16px 24px 24px}
+.pkg-card ul li{font-size:13.5px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.pkg-card ul li:last-child{border-bottom:none}
+.pkg-card ul li i{color:var(--primary);font-size:12px}
+.pkg-card .pkg-btn{display:block;margin:0 24px 24px;text-align:center;background:var(--primary);color:#fff;padding:11px;border-radius:6px;font-weight:600;font-size:14px;transition:background .2s}
+.pkg-card .pkg-btn:hover{background:var(--primary-dark)}
+
+/* CHAIRMAN */
+.chairman-grid{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.chairman-img{border-radius:50%;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.12);margin:auto;width:260px;height:260px}
+.chairman-img img{width:100%;height:100%;object-fit:cover}
+.chairman-info h2{font-family:'Playfair Display',serif;font-size:30px;color:var(--primary-dark);margin-bottom:6px}
+.chairman-info .designation{color:var(--accent);font-weight:600;font-size:14px;margin-bottom:16px}
+.chairman-info p{color:var(--muted);font-size:14.5px;line-height:1.85;margin-bottom:14px}
+
+/* ═══ POPUP MODAL ═══ */
+.popup-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;
+  backdrop-filter:blur(2px);
+}
+.popup-overlay.show{opacity:1;visibility:visible;}
+.popup-box{
+  background:#fff;border-radius:16px;padding:40px 36px 36px;
+  max-width:780px;width:92%;position:relative;
+  transform:scale(.92) translateY(20px);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.popup-overlay.show .popup-box{transform:scale(1) translateY(0);}
+.popup-close{
+  position:absolute;top:-14px;right:-14px;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--primary);color:#fff;border:none;cursor:pointer;
+  font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .2s;z-index:1;
+}
+.popup-close:hover{background:var(--accent);transform:scale(1.1);}
+.popup-title{text-align:center;margin-bottom:28px;}
+.popup-title h2{font-family:'Playfair Display',serif;font-size:28px;color:var(--primary-dark);}
+.popup-title h2 span{color:var(--primary);}
+.popup-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+.popup-fields-row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px;}
+.popup-field{position:relative;}
+.popup-field input,.popup-field select{
+  width:100%;padding:13px 16px 13px 44px;
+  border:1.5px solid var(--border);border-radius:8px;
+  font-size:13.5px;font-family:'Poppins',sans-serif;
+  color:var(--text);background:#f8fafc;transition:border .2s,background .2s;
+}
+.popup-field input:focus,.popup-field select:focus{outline:none;border-color:var(--primary);background:#fff;}
+.popup-field input::placeholder{color:#aaa;}
+.popup-field .fi{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--primary);font-size:16px;pointer-events:none;
+}
+.popup-field select{appearance:none;cursor:pointer;}
+.popup-field .fa-chevron-down{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#aaa;font-size:12px;pointer-events:none;}
+.popup-submit{
+  width:100%;background:var(--primary-dark);color:#fff;
+  padding:15px;border:none;border-radius:8px;
+  font-size:15px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;
+  transition:background .2s,transform .1s;letter-spacing:.3px;
+}
+.popup-submit:hover{background:var(--accent);transform:translateY(-1px);}
+.popup-success{display:none;text-align:center;padding:20px;color:#2e7d32;font-size:15px;font-weight:500;}
+
+/* FOOTER */
+footer{background:#20c997;color:#aac;padding:60px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:40px;margin-bottom:40px}
+.footer-logo-text{font-family:'Playfair Display',serif;color:#151414;font-size:18px;font-weight:700;margin-bottom:14px}
+.footer-about{font-size:13.5px;line-height:1.85;color:rgb(14,13,13);margin-bottom:20px}
+.footer-title{font-size:15px;font-weight:600;color:#0c0c0c;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--primary);display:inline-block}
+.footer-links li{margin-bottom:9px}
+.footer-links a{font-size:13.5px;color:rgb(14,14,14);transition:color .2s;display:flex;align-items:center;gap:7px}
+.footer-links a::before{content:'›';color:var(--accent);font-size:18px;line-height:1}
+.footer-links a:hover{color:#197de1}
+.footer-contact-item{display:flex;gap:12px;margin-bottom:16px;font-size:13.5px;color:rgb(6,6,6);align-items:flex-start}
+.footer-contact-item i{color:var(--accent);margin-top:3px;min-width:16px}
+.footer-contact-item a{color:rgb(12,12,12)}.footer-contact-item a:hover{color:#197de1}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:18px 20px;text-align:center;font-size:13px;color:#556}
+.footer-bottom a{color:var(--primary)}
+.float-wa{position:fixed;bottom:24px;right:24px;z-index:9999;background:#20c997;color:#050505;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:transform .2s}
+.float-wa:hover{transform:scale(1.1);color:#fff}
+
+/* EMPANELMENTS SERVICE ROWS — exact match to real website */
+.emp-service-row{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:center;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:28px;box-shadow:0 4px 20px rgba(0,0,0,.07);transition:box-shadow .3s}
+.emp-service-row:hover{box-shadow:0 10px 32px rgba(0,60,120,.12)}
+.emp-service-text{padding:40px 44px}
+.emp-service-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--primary-dark);margin-bottom:14px;font-weight:700}
+.emp-service-desc{font-size:14.5px;color:var(--muted);line-height:1.85}
+.emp-service-img-wrap{position:relative;height:260px;overflow:hidden;background:var(--light-bg)}
+.emp-shape{position:absolute;left:0;top:0;width:60px;z-index:2;opacity:.35}
+.emp-service-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+
+/* SOCIAL BUTTONS */
+.social-btn{display:inline-flex;align-items:center;gap:10px;color:#fff;padding:13px 26px;border-radius:8px;font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;transition:transform .2s,opacity .2s;text-decoration:none}
+.social-btn:hover{transform:translateY(-3px);opacity:.9;color:#fff}
+.social-btn i{font-size:18px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .emp-service-row{grid-template-columns:1fr}
+  .emp-service-text{padding:28px 24px}
+  .emp-service-img-wrap{height:200px}
+  /* emp service 3-col → 1-col on mobile */
+  #page-empanelments .container > div[style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr!important;}
+
+  .nav-links,.nav-btns{display:none}
+  .hamburger{display:block}
+  .nav-inner{flex-wrap:wrap;height:auto;padding:10px 20px}
+  .nav-links.open{display:flex;flex-direction:column;width:100%;background:#fff;border-top:1px solid var(--border);padding:10px 0}
+  .nav-btns.open{display:flex;width:100%;padding:10px 20px;gap:10px}
+  .nav-links>li>a{padding:10px 20px}
+  .dropdown{position:static;box-shadow:none;border:none;border-left:3px solid var(--primary);margin-left:20px;opacity:1;visibility:visible;transform:none!important;display:none;}
+  .mega-dropdown{position:static;border:none;box-shadow:none;padding:0;opacity:1;visibility:visible;transform:none!important;display:none;}
+  .mega-inner{grid-template-columns:1fr;padding:0 20px;}
+  .nav-links>li:hover>.dropdown{display:none}
+  .nav-links>li:hover>.mega-dropdown{display:none}
+  .nav-links>li.mob-open>.dropdown{display:block!important}
+  .nav-links>li.mob-open>.mega-dropdown{display:block!important}
+  .hero-video-wrap{height:380px}
+  .hero-video-content{padding:0 24px}
+  .hero-video-text h1{font-size:26px}
+  .about-grid,.contact-grid,.appt-grid,.spec-detail-grid,.chairman-grid{grid-template-columns:1fr}
+  .about-images{display:none}
+  .spec-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .emp-grid{grid-template-columns:repeat(2,1fr)}
+  .pkg-grid{grid-template-columns:1fr}
+  .doctor-grid{grid-template-columns:repeat(2,1fr)}
+  .quick-links a{padding:16px 20px;font-size:12px}
+  .form-row{grid-template-columns:1fr}
+  .testi-card{min-width:100%}
+  .find-filter-row{flex-direction:column}
+  .popup-fields,.popup-fields-row2{grid-template-columns:1fr;}
+}
+@media(max-width:500px){.doctor-grid{grid-template-columns:1fr}.spec-grid{grid-template-columns:1fr 1fr}}
+
+/* ═══ PATIENT SUCCESS STORIES ═══ */
+.pss-outer{padding:70px 0;background:#fff}
+.pss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pss-card{border-radius:12px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.10);background:#fff;position:relative}
+/* Force Instagram embed to fill card width and hide extra caption/hashtags */
+.pss-card .instagram-media{
+  margin:0!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  width:100%!important;
+  border-radius:0!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:900px){.pss-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pss-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ═══ APPOINTMENT POPUP MODAL ═══ -->
+<div class="popup-overlay" id="apptPopup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()" title="Close">✕</button>
+    <div class="popup-title">
+      <h2>Find Your <span>Doctor</span></h2>
+    </div>
+    <div class="popup-fields">
+      <div class="popup-field">
+        <i class="fas fa-stethoscope fi"></i>
+        <select id="pop-spec" onchange="filterPopupDoctors()">
+          <option value="">Select Speciality</option>
+        </select>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="popup-field">
+        <i class="fas fa-user-md fi"></i>
+        <select id="pop-doc">
+          <option value="">Select Doctor</option>
+        </select>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="popup-field">
+        <i class="fas fa-user fi"></i>
+        <input type="text" id="pop-name" placeholder="Enter Name"/>
+      </div>
+    </div>
+    <div class="popup-fields-row2">
+      <div class="popup-field">
+        <i class="fas fa-envelope fi"></i>
+        <input type="email" id="pop-email" placeholder="Enter Email"/>
+      </div>
+      <div class="popup-field">
+        <i class="fas fa-mobile-alt fi"></i>
+        <input type="tel" id="pop-phone" placeholder="Enter Mobile Number"/>
+      </div>
+      <div class="popup-field">
+        <i class="fas fa-calendar-alt fi"></i>
+        <input type="date" id="pop-date"/>
+      </div>
+    </div>
+    <button class="popup-submit" onclick="submitPopupForm()">Make an Appointment</button>
+    <div class="popup-success" id="popupSuccess">
+      <i class="fas fa-check-circle" style="font-size:28px;color:#2e7d32;display:block;margin-bottom:8px"></i>
+      Thank you! Your appointment request has been received. We will call you shortly to confirm.
+    </div>
+  </div>
+</div>
+
+<div class="topbar"><div class="inner">
+  <div><i class="fas fa-map-marker-alt"></i> Padil, Mangalore, Karnataka 575007</div>
+  <div class="right">
+    <a href="tel:08243500786"><i class="fas fa-phone"></i> 0824-3500786</a>
+    <a href="tel:+918970997979"><i class="fas fa-mobile-alt"></i> +91 8970997979</a>
+    <a href="/cdn-cgi/l/email-protection#84e9e5eae3e5e8ebf6e1c4eee5eae5f4f6edfde5ecebf7f4edf0e5e8f7aae7ebe9"><i class="fas fa-envelope"></i> <span class="__cf_email__" data-cfemail="503d313e37313c3f2235103a313e312022392931383f23203924313c237e333f3d">[email&#160;protected]</span></a>
+  </div>
+</div></div>
+
+<nav><div class="nav-inner">
+  <div class="logo-wrap" onclick="showPage('home')">
+    <img src="https://www.janapriyahospitals.com/assets/img/logo.webp" onerror="this.style.display='none'" alt="Logo"/>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a>About Us <i class="fas fa-chevron-down" style="font-size:10px"></i></a>
+      <ul class="dropdown">
+        <li><a onclick="showPage('about')">About Hospital</a></li>
+        <li><a onclick="showPage('chairman')">About the Chairman</a></li>
+      </ul></li>
+    <li><a>Specialities <i class="fas fa-chevron-down" style="font-size:10px"></i></a>
+      <div class="mega-dropdown" id="specMegaMenu">
+        <div class="mega-inner" id="megaMenuLinks"></div>
+      </div>
+    </li>
+    <li><a onclick="showPage('find-doctor')">Find a Doctor</a></li>
+    <li><a onclick="showPage('empanelments')">Empanelments</a></li>
+    <li><a onclick="showPage('contact')">Contact Us</a></li>
+  </ul>
+  <div class="nav-btns" id="navBtns">
+    <a class="btn-emergency" onclick="showPage('emergency')">Emergency</a>
+    <a class="btn-appointment" onclick="showPage('appointment')">Appointment</a>
+  </div>
+  <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+</div></nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero-video-wrap">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto">
+      <source src="https://www.janapriyahospitals.com/assets/img/sliders/sldv1.mp4" type="video/mp4"/>
+      <source src="hospital_hero.mp4" type="video/mp4"/>
+    </video>
+    <div class="hero-video-content"><div class="hero-video-text">
+      <h1>Welcome to Janapriya Multi-Speciality Hospital</h1>
+      <p>Experience expert care with advanced technology.<br/>Your journey to wellness starts here in Mangalore.</p>
+      <div class="hero-video-btns">
+        <a class="btn-hvprimary" onclick="showPage('appointment')"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+        <a class="btn-hvsecondary" onclick="showPage('specialities')"><i class="fas fa-stethoscope"></i> Our Specialities</a>
+      </div>
+    </div></div>
+    <button class="video-mute-btn" onclick="toggleMute()"><i class="fas fa-volume-mute" id="muteIcon"></i></button>
+  </div>
+  <div class="quick-links">
+    <a onclick="showPage('appointment')"><i class="fas fa-calendar-check"></i><span>Book an Appointment</span></a>
+    <a onclick="showPage('health-checkup')"><i class="fas fa-heartbeat"></i><span>Health Checkup</span></a>
+    <a onclick="showPage('empanelments')"><i class="fas fa-hands-helping"></i><span>Empanelments</span></a>
+    <a onclick="showPage('blog')"><i class="fas fa-newspaper"></i><span>Media &amp; News</span></a>
+    <a onclick="showPage('health-packages')"><i class="fas fa-box-open"></i><span>Health Packages</span></a>
+  </div>
+  <section style="background:var(--light-bg)"><div class="container"><div class="about-grid">
+    <div class="about-images">
+      <img class="img1" src="https://www.janapriyahospitals.com/assets/img/about/about6-1.jpg" onerror="this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80'" alt="Hospital"/>
+      <img class="img2" src="https://www.janapriyahospitals.com/assets/img/about/about6-2.jpg" onerror="this.src='https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80'" alt="Doctors"/>
+      <div class="exp-badge"><span>10</span><small>Years Experience</small></div>
+    </div>
+    <div class="about-text">
+      <div class="pre">Janapriya Multi-Speciality Hospital</div>
+      <h2>Surprise your body with extra care..</h2>
+      <p>We go beyond the ordinary to provide your body with the extra care it deserves. Our team of dedicated professionals utilizes state-of-the-art technology and compassionate approaches to ensure you receive the highest quality treatment.</p>
+      <ul class="about-list"><li>Expert Laboratory Professionals</li><li>100% Expert Medical Doctors</li><li>100% Authentic Medicines</li><li>Advance &amp; Exclusive Machines</li><li>Positive Feedback</li><li>Nice &amp; Clean Environment</li></ul>
+      <a class="btn-primary" onclick="showPage('about')">Our Facilities</a>
+    </div>
+  </div></div></section>
+  <section><div class="container">
+    <div class="section-title"><div class="pre">What We Offer</div><h2>Our Specialities</h2></div>
+    <div class="spec-grid" id="homeSpecGrid"></div>
+    <div style="text-align:center;margin-top:36px"><a class="btn-primary" onclick="showPage('appointment')">Make An Appointment</a></div>
+  </div></section>
+  <div class="stats-section"><div class="container"><div class="stats-grid">
+    <div class="stat-item"><i class="fas fa-bed"></i><h3>100+</h3><p>Beds</p></div>
+    <div class="stat-item"><i class="fas fa-award"></i><h3>10+</h3><p>Years Of Experience</p></div>
+    <div class="stat-item"><i class="fas fa-user-md"></i><h3>70+</h3><p>Expert Doctors</p></div>
+    <div class="stat-item"><i class="fas fa-ambulance"></i><h3>24/7</h3><p>Emergency Services</p></div>
+  </div></div></div>
+  <section style="background:var(--light-bg)"><div class="container">
+    <div class="section-title"><div class="pre">Search</div><h2>Find Your Doctor</h2></div>
+    <div style="background:#fff;border-radius:12px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,.08);max-width:700px;margin:0 auto">
+      <div class="find-filter-row">
+        <div class="fg"><label>Select Speciality</label><select id="homeSpecSelect" onchange="filterHomeDoc()"><option value="">All Specialities</option></select></div>
+        <div class="fg"><label>Select Doctor</label><select id="homeDocSelect"><option value="">All Doctors</option></select></div>
+        <button onclick="showPage('find-doctor')">Search</button>
+      </div>
+    </div>
+  </div></section>
+  <section><div class="container">
+    <div class="section-title"><div class="pre">Our Testimonials</div><h2>What Our Patients Feedback</h2></div>
+    <div class="testi-wrap"><div class="testi-track" id="testiTrack">
+      <div class="testi-card"><p>"This is the second hospital of the Janapriya Foundation led by Dr Basheer. At Hassan they opened a hospital in 2012 and in 2024, this hospital at Padil, Mangalore, was inaugurated. This Mangalore hospital is a modern hospital with latest infra and equipments and has facilities in Emergency, Mother and Child, Maternity and good wards. Has good future."</p><div class="testi-author"><div class="testi-avatar">K</div><div><h5>*K* MC</h5><small>Mangalore</small><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div></div>
+      <div class="testi-card"><p>"I am very thankful for the excellent care and support provided by the hospital staff. The doctors and nurses were professional and compassionate throughout my visit. The hospital environment was clean and comfortable."</p><div class="testi-author"><div class="testi-avatar">A</div><div><h5>Asfana Farooq</h5><small>Mangalore</small><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div></div>
+      <div class="testi-card"><p>"Very Good Hospital, great service. All staff members were very humble and helpful. My experience with Dr. Fathima Ismath was excellent throughout my pregnancy from my first visit till the delivery day. A Professional, Competent as well as humble Gynecologist, Thank you so much team."</p><div class="testi-author"><div class="testi-avatar">H</div><div><h5>Harshi Sajan</h5><small>Mangalore</small><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div></div>
+      <div class="testi-card"><p>"I had a very positive experience from admission to discharge. Dr. Fathima Ismath was excellent, calm, and patiently answered all my questions. Everyone from reception to the nurses was very helpful and polite."</p><div class="testi-author"><div class="testi-avatar">A</div><div><h5>Adiba Sheikh</h5><small>Mangalore</small><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div></div></div>
+    </div>
+    <div class="testi-nav"><button class="testi-dot active" data-i="0"></button><button class="testi-dot" data-i="1"></button></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="page-banner"><div class="container"><h1>About Us</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> About Hospital</div></div></div>
+  <section><div class="container"><div class="about-grid">
+    <div class="about-images">
+      <img class="img1" src="https://www.janapriyahospitals.com/assets/img/about/about6-1.jpg" onerror="this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80'" alt="Hospital"/>
+      <img class="img2" src="https://www.janapriyahospitals.com/assets/img/about/about6-2.jpg" onerror="this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80'" alt="Inside"/>
+      <div class="exp-badge"><span>10</span><small>Years Experience</small></div>
+    </div>
+    <div class="about-text">
+      <div class="pre">Who We Are</div><h2>Janapriya Multi-Speciality Hospital</h2>
+      <p>Janapriya Multi Speciality Hospital is a state-of-the-art healthcare facility located at Padil, Mangalore. Established by the Janapriya Foundation under the leadership of Dr. Abdul Basheer V.K., the hospital was inaugurated in 2024 and is committed to providing world-class medical care.</p>
+      <p>Our hospital is equipped with the latest medical technology and staffed by highly qualified specialists across 37 specialities.</p>
+      <ul class="about-list"><li>Expert Laboratory Professionals</li><li>100% Expert Medical Doctors</li><li>100% Authentic Medicines</li><li>Advance &amp; Exclusive Machines</li><li>24/7 Emergency Services</li><li>100+ Bed Capacity</li></ul>
+      <a class="btn-primary" onclick="showPage('appointment')">Book an Appointment</a>
+    </div>
+  </div></div></section>
+  <div class="stats-section"><div class="container"><div class="stats-grid">
+    <div class="stat-item"><i class="fas fa-bed"></i><h3>100+</h3><p>Beds</p></div>
+    <div class="stat-item"><i class="fas fa-award"></i><h3>10+</h3><p>Years Of Experience</p></div>
+    <div class="stat-item"><i class="fas fa-user-md"></i><h3>70+</h3><p>Expert Doctors</p></div>
+    <div class="stat-item"><i class="fas fa-ambulance"></i><h3>24/7</h3><p>Emergency Services</p></div>
+  </div></div></div>
+  <section style="background:var(--light-bg)"><div class="container">
+    <div class="section-title"><div class="pre">Our Values</div><h2>Why Choose Janapriya?</h2></div>
+    <div class="emp-grid">
+      <div class="emp-card"><i class="fas fa-heartbeat"></i><h4>Patient-Centred Care</h4><p>Every decision we make is guided by what is best for our patients and their families.</p></div>
+      <div class="emp-card"><i class="fas fa-microscope"></i><h4>Advanced Technology</h4><p>We invest in the latest medical equipment and diagnostic tools for accurate treatment.</p></div>
+      <div class="emp-card"><i class="fas fa-user-md"></i><h4>Expert Specialists</h4><p>Our team of 70+ experienced doctors cover 37 specialities with proven excellence.</p></div>
+      <div class="emp-card"><i class="fas fa-shield-alt"></i><h4>Safe &amp; Hygienic</h4><p>We maintain the highest standards of cleanliness and infection control protocols.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- CHAIRMAN -->
+<div class="page" id="page-chairman">
+  <div class="page-banner"><div class="container"><h1>About the Chairman</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span><a onclick="showPage('about')">About Us</a><span>&#8250;</span> Chairman</div></div></div>
+  <section><div class="container"><div class="chairman-grid">
+    <div><div class="chairman-img"><img src="https://www.janapriyahospitals.com/assets/img/founder/chairman.webp" alt="Chairman"/></div></div>
+    <div class="chairman-info">
+      <h2>Dr. Abdul Basheer V.K.</h2><div class="designation">Chairman &amp; Founder &mdash; Janapriya Foundation</div>
+      <p>Dr. Basheer is the visionary founder and chairman of the Janapriya Foundation, dedicated to providing quality healthcare to the people of Karnataka. Under his leadership, the Foundation launched its first hospital in Hassan in 2012 and inaugurated Janapriya Multi-Speciality Hospital at Padil, Mangalore in 2024.</p>
+      <a class="btn-primary" onclick="showPage('contact')">Contact Us</a>
+    </div>
+  </div></div></section>
+</div>
+
+<!-- SPECIALITIES -->
+<div class="page" id="page-specialities">
+  <div class="page-banner"><div class="container"><h1>Our Specialities</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Specialities</div></div></div>
+  <section><div class="container">
+    <div class="section-title"><div class="pre">What We Offer</div><h2>Our Specialities</h2><p>We offer 37 specialities staffed by experienced specialists committed to your health and well-being.</p></div>
+    <div class="spec-grid" id="allSpecGrid"></div>
+  </div></section>
+</div>
+
+<!-- SPEC DETAIL -->
+<div class="page" id="page-spec-detail">
+  <div class="page-banner"><div class="container"><h1 id="specDetailTitle">Speciality</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span><a onclick="showPage('specialities')">Specialities</a><span>&#8250;</span><span id="specDetailBreadcrumb"></span></div></div></div>
+  <section><div class="container"><div class="spec-detail-grid">
+    <div class="spec-sidebar"><h4>All Specialities</h4><ul id="specSidebarList"></ul></div>
+    <div class="spec-content" id="specDetailContent"></div>
+  </div></div></section>
+</div>
+
+<!-- FIND DOCTOR -->
+<div class="page" id="page-find-doctor">
+  <div class="page-banner"><div class="container"><h1>Find a Doctor</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Find a Doctor</div></div></div>
+  <section><div class="container">
+    <p style="color:var(--muted);font-size:14px;margin-bottom:30px">At Janapriya Multi Speciality Hospital, our dedicated doctors blend compassion with expertise to deliver exceptional patient care. Your health is our priority.</p>
+    <div class="find-filter"><div class="find-filter-row">
+      <div class="fg"><label>Select Speciality</label><select id="fdSpecSelect" onchange="filterDoctors()"><option value="">All Specialities</option></select></div>
+      <div class="fg"><label>Select Doctor</label><select id="fdDocSelect"><option value="">All Doctors</option></select></div>
+      <button onclick="renderDoctors()">Search</button>
+    </div></div>
+    <div class="doctor-grid" id="doctorGrid"></div>
+  </div></section>
+</div>
+
+<!-- EMPANELMENTS -->
+<div class="page" id="page-empanelments">
+  <div class="page-banner"><div class="container">
+    <h1>Empanelments</h1>
+    <div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Empanelments</div>
+  </div></div>
+
+  <!-- Intro text + image — exactly as real website: image sits inside container below text -->
+  <section style="padding:60px 0 50px;background:#fff">
+    <div class="container" style="max-width:900px;text-align:center">
+      <!-- Image inside container, max-width limited, centred — matches real website -->
+      <img src="https://www.janapriyahospitals.com/assets/img/about/empanelments.webp"
+           alt="Empanelments"
+           style="max-width:100%;width:860px;height:auto;display:block;margin:0 auto 40px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.10)"/>
+      <h2 style="font-family:'Playfair Display',serif;font-size:32px;color:var(--primary-dark);margin-bottom:22px">Transforming Access to Healthcare</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:14px">At Janapriya Multi Speciality Hospital, we understand the importance of accessible and affordable healthcare. To meet the diverse needs of our patients, we have established partnerships with a wide array of Third-Party Administrators (TPAs), corporate clients, and government healthcare schemes. These empanelments allow us to provide hassle-free services, ensuring that every individual has access to the best medical care without financial barriers.</p>
+      <p style="color:var(--muted);font-size:15px;line-height:1.9">We are dedicated to simplifying healthcare through these trusted partnerships, ensuring our patients can focus on their recovery rather than the administrative hurdles. By collaborating with renowned insurers, corporations, and government programs, we bring world-class healthcare within easy reach of every patient.</p>
+    </div>
+  </section>
+
+  <!-- 3 Service rows — exact layout of real website (text left | shape+image right) -->
+  <section style="padding:10px 0 70px;background:#fff">
+    <div class="container">
+
+      <!-- Row 1: Insurance Affiliates -->
+      <div class="emp-service-row">
+        <div class="emp-service-text">
+          <h3 class="emp-service-title">Insurance Affiliates</h3>
+          <p class="emp-service-desc">Collaborating with a broad network of insurance affiliates to provide seamless, cashless medical services and efficient claims processing.</p>
+        </div>
+        <div class="emp-service-img-wrap">
+          <img class="emp-shape" src="https://www.janapriyahospitals.com/assets/img/bg/sr-shape.png" alt=""/>
+          <img class="emp-service-img" src="https://www.janapriyahospitals.com/assets/img/service/health-insurance.webp" alt="Insurance Affiliates" onerror="this.style.background='linear-gradient(135deg,#005ca8,#003f78)'"/>
+        </div>
+      </div>
+
+      <!-- Row 2: Government Programs -->
+      <div class="emp-service-row">
+        <div class="emp-service-text">
+          <h3 class="emp-service-title">Government Programs</h3>
+          <p class="emp-service-desc">Partnered with various government healthcare programs to offer accessible and affordable treatment options for all eligible individuals.</p>
+        </div>
+        <div class="emp-service-img-wrap">
+          <img class="emp-shape" src="https://www.janapriyahospitals.com/assets/img/bg/sr-shape.png" alt=""/>
+          <img class="emp-service-img" src="https://www.janapriyahospitals.com/assets/img/service/gv-schem.webp" alt="Government Programs" onerror="this.style.background='linear-gradient(135deg,#e8352b,#a01f17)'"/>
+        </div>
+      </div>
+
+      <!-- Row 3: Corporate Partnerships -->
+      <div class="emp-service-row">
+        <div class="emp-service-text">
+          <h3 class="emp-service-title">Corporate Partnerships</h3>
+          <p class="emp-service-desc">Delivering tailored healthcare solutions to corporate partnerships, ensuring comprehensive support for employee health and wellness.</p>
+        </div>
+        <div class="emp-service-img-wrap">
+          <img class="emp-shape" src="https://www.janapriyahospitals.com/assets/img/bg/sr-shape.png" alt=""/>
+          <img class="emp-service-img" src="https://www.janapriyahospitals.com/assets/img/service/cpartner.webp" alt="Corporate Partnerships" onerror="this.style.background='linear-gradient(135deg,#20c997,#0d8c6a)'"/>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══ PATIENT SUCCESS STORIES ═══ -->
+  <section class="pss-outer">
+    <div class="container">
+      <div class="section-title">
+        <div class="pre">Real Stories, Real People</div>
+        <h2>Patient Success Stories</h2>
+        <p>Watch and hear directly from our patients about their recoveries and experiences at Janapriya Hospital.</p>
+      </div>
+
+      <div class="pss-grid">
+
+        <div class="pss-card">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DWjHzwvFU-e/?utm_source=ig_embed&utm_campaign=loading"
+            data-instgrm-version="14"
+            style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;min-width:326px;padding:0;width:99.375%;">
+          </blockquote>
+        </div>
+
+        <div class="pss-card">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DT4Yah1kudB/?utm_source=ig_embed&utm_campaign=loading"
+            data-instgrm-version="14"
+            style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;min-width:326px;padding:0;width:99.375%;">
+          </blockquote>
+        </div>
+
+        <div class="pss-card">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DNnWa2IPmZr/?utm_source=ig_embed&utm_campaign=loading"
+            data-instgrm-version="14"
+            style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;min-width:326px;padding:0;width:99.375%;">
+          </blockquote>
+        </div>
+
+        <div class="pss-card">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DOAZ0aKiYwl/?utm_source=ig_embed&utm_campaign=loading"
+            data-instgrm-version="14"
+            style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;min-width:326px;padding:0;width:99.375%;">
+          </blockquote>
+        </div>
+
+        <div class="pss-card">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DHu5r7VPQWB/?utm_source=ig_embed&utm_campaign=loading"
+            data-instgrm-version="14"
+            style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;min-width:326px;padding:0;width:99.375%;">
+          </blockquote>
+        </div>
+
+        <div class="pss-card">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DSmonv9j51l/?utm_source=ig_embed&utm_campaign=loading"
+            data-instgrm-version="14"
+            style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;min-width:326px;padding:0;width:99.375%;">
+          </blockquote>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media Section -->
+  <section style="padding:56px 0;background:var(--light-bg)">
+    <div class="container" style="text-align:center">
+      <div style="font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px">Follow Us</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:var(--primary-dark);margin-bottom:10px">Connect With Us</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:36px;line-height:1.7">Stay connected with Janapriya Hospital for the latest health tips, news and updates.</p>
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
+        <a href="https://www.facebook.com/p/Janapriya-Hospital-Mangalore-61560880631678/" target="_blank" rel="noopener" class="social-btn" style="background:#1877f2">
+          <i class="fab fa-facebook-f"></i><span>Facebook</span>
+        </a>
+        <a href="https://www.instagram.com/newjanapriyahospital/" target="_blank" rel="noopener" class="social-btn" style="background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)">
+          <i class="fab fa-instagram"></i><span>Instagram</span>
+        </a>
+        <a href="https://www.linkedin.com/company/janapriya-multi-speciality-hospital" target="_blank" rel="noopener" class="social-btn" style="background:#0a66c2">
+          <i class="fab fa-linkedin-in"></i><span>LinkedIn</span>
+        </a>
+        <a href="https://x.com/janapriyahosp" target="_blank" rel="noopener" class="social-btn" style="background:#000">
+          <i class="fab fa-x-twitter"></i><span>X (Twitter)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Schemes — restored as requested -->
+  <section style="padding:0 0 70px;background:var(--light-bg)">
+    <div class="container">
+      <div class="section-title" style="margin-bottom:32px"><div class="pre">All Schemes</div><h2>Empanelled With</h2></div>
+      <div class="emp-grid">
+        <div class="emp-card"><i class="fas fa-hospital"></i><h4>Ayushman Bharat (PMJAY)</h4><p>Cashless treatment under the Government of India's health insurance scheme for eligible beneficiaries.</p></div>
+        <div class="emp-card"><i class="fas fa-shield-alt"></i><h4>ESIC</h4><p>Employees' State Insurance Corporation empanelled for insured persons and their families.</p></div>
+        <div class="emp-card"><i class="fas fa-user-tie"></i><h4>CGHS</h4><p>Central Government Health Scheme for central government employees and pensioners.</p></div>
+        <div class="emp-card"><i class="fas fa-star"></i><h4>Karnataka Arogya Kalyana</h4><p>State government health scheme for BPL families of Karnataka providing cashless treatment.</p></div>
+        <div class="emp-card"><i class="fas fa-briefcase"></i><h4>Third Party Administrators (TPA)</h4><p>Empanelled with major TPAs for smooth insurance claim processing for private insurance holders.</p></div>
+        <div class="emp-card"><i class="fas fa-building"></i><h4>Corporate Tie-ups</h4><p>Special arrangements with corporate companies for employee health benefits and annual health checkups.</p></div>
+        <div class="emp-card"><i class="fas fa-hard-hat"></i><h4>ECHS</h4><p>Ex-servicemen Contributory Health Scheme for retired armed forces personnel and their dependents.</p></div>
+        <div class="emp-card"><i class="fas fa-hands-helping"></i><h4>Rashtriya Swasthya Bima Yojana</h4><p>Health insurance scheme providing cashless medical cover to BPL families across India.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="page-banner"><div class="container"><h1>Contact Us</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Contact Us</div></div></div>
+  <section><div class="container"><div class="contact-grid">
+    <div class="contact-info">
+      <h3>Get In Touch With Us</h3>
+      <p>We are here to help you. Whether you have a question about our services, want to book an appointment, or need emergency assistance &mdash; reach out to us anytime.</p>
+      <div class="contact-detail"><div class="icon-box"><i class="fas fa-map-marker-alt"></i></div><div><h5>Our Location</h5><p>Janapriya Multi-Speciality Hospital, Padil, Mangalore, Karnataka 575007</p></div></div>
+      <div class="contact-detail"><div class="icon-box"><i class="fas fa-phone"></i></div><div><h5>Phone Numbers</h5><p><a href="tel:08243500786">0824-3500786</a> / <a href="tel:+918970997979">+91 8970997979</a></p></div></div>
+      <div class="contact-detail"><div class="icon-box"><i class="fas fa-envelope"></i></div><div><h5>Email Address</h5><p><a href="/cdn-cgi/l/email-protection#bdd0dcd3dadcd1d2cfd8fdd7dcd3dccdcfd4c4dcd5d2cecdd4c9dcd1ce93ded2d0"><span class="__cf_email__" data-cfemail="99f4f8f7fef8f5f6ebfcd9f3f8f7f8e9ebf0e0f8f1f6eae9f0edf8f5eab7faf6f4">[email&#160;protected]</span></a></p></div></div>
+      <div class="contact-detail"><div class="icon-box"><i class="fas fa-clock"></i></div><div><h5>OPD Hours</h5><p>Monday &ndash; Saturday: 8:00 AM &ndash; 8:00 PM<br/>Sunday: 9:00 AM &ndash; 2:00 PM<br/>Emergency: 24/7</p></div></div>
+      <div class="map-wrapper">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.672694063441!2d74.84198007484295!3d12.886044787408938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba35a4d35b2b0b7%3A0xdf8c87d5b4be28!2sJanapriya%20Multi%20Speciality%20Hospital!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input type="text" id="cf-fname" placeholder="Enter first name"/></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" id="cf-lname" placeholder="Enter last name"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="cf-phone" placeholder="Enter phone number"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="cf-email" placeholder="Enter email address"/></div>
+      </div>
+      <div class="form-group"><label>Department / Speciality</label><select id="cf-dept"><option value="">Select Department</option></select></div>
+      <div class="form-group"><label>Message *</label><textarea id="cf-msg" placeholder="Write your message here..."></textarea></div>
+      <button class="form-submit" onclick="submitContactForm()">Send Message</button>
+      <div class="success-msg" id="contactSuccess"><i class="fas fa-check-circle"></i> Thank you! Your message has been received. We will contact you shortly.</div>
+    </div>
+  </div></div></section>
+</div>
+
+<!-- APPOINTMENT -->
+<div class="page" id="page-appointment">
+  <div class="page-banner"><div class="container"><h1>Book an Appointment</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Book an Appointment</div></div></div>
+  <section><div class="container"><div class="appt-grid">
+    <div class="appt-info">
+      <h3>Why Book with Janapriya?</h3>
+      <p>Experience hassle-free appointment booking with our expert team of specialists. We value your time and health.</p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Quick confirmation within 30 minutes</li>
+        <li><i class="fas fa-check-circle"></i> 70+ specialist doctors available</li>
+        <li><i class="fas fa-check-circle"></i> Morning and evening slots available</li>
+        <li><i class="fas fa-check-circle"></i> Online and walk-in appointments</li>
+        <li><i class="fas fa-check-circle"></i> Emergency services available 24/7</li>
+        <li><i class="fas fa-check-circle"></i> Cashless insurance facility</li>
+      </ul>
+      <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)">
+        <p style="font-size:13px;opacity:.8;margin-bottom:8px">For emergency contact:</p>
+        <a href="tel:+918970997979" style="color:#fff;font-size:22px;font-weight:700"><i class="fas fa-phone-alt"></i> +91 8970997979</a>
+      </div>
+    </div>
+    <div class="appt-form">
+      <h3>Appointment Request Form</h3>
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input type="text" id="af-fname" placeholder="First name"/></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" id="af-lname" placeholder="Last name"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone *</label><input type="tel" id="af-phone" placeholder="Phone number"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="af-email" placeholder="Email address"/></div>
+      </div>
+      <div class="form-group"><label>Preferred Date *</label><input type="date" id="af-date"/></div>
+      <div class="form-group"><label>Speciality / Department *</label><select id="af-spec"><option value="">Select Speciality</option></select></div>
+      <div class="form-group"><label>Preferred Time</label><select id="af-time"><option value="">Select Time</option><option>08:00 AM - 09:00 AM</option><option>09:00 AM - 10:00 AM</option><option>10:00 AM - 11:00 AM</option><option>11:00 AM - 12:00 PM</option><option>12:00 PM - 01:00 PM</option><option>02:00 PM - 03:00 PM</option><option>03:00 PM - 04:00 PM</option><option>04:00 PM - 05:00 PM</option><option>05:00 PM - 06:00 PM</option><option>06:00 PM - 07:00 PM</option></select></div>
+      <div class="form-group"><label>Message / Symptoms</label><textarea id="af-msg" placeholder="Briefly describe your symptoms..." style="height:90px"></textarea></div>
+      <button class="form-submit" onclick="submitApptForm()">Book Appointment</button>
+      <div class="success-msg" id="apptSuccess"><i class="fas fa-check-circle"></i> Appointment request submitted! We will call you within 30 minutes to confirm.</div>
+    </div>
+  </div></div></section>
+</div>
+
+<!-- EMERGENCY -->
+<div class="page" id="page-emergency">
+  <div class="page-banner" style="background:linear-gradient(135deg,#7f0000,var(--accent))"><div class="container"><h1><i class="fas fa-ambulance"></i> Emergency Services</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Emergency</div></div></div>
+  <section><div class="container">
+    <div style="text-align:center;max-width:700px;margin:0 auto 50px">
+      <div class="pre">24/7 Available</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:34px;color:var(--primary-dark);margin-bottom:16px">Emergency Helpline</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:28px">Janapriya Hospital's Emergency Department operates round the clock with trained emergency physicians, nurses and support staff ready to handle all critical situations.</p>
+      <a href="tel:+918970997979" style="display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;padding:18px 40px;border-radius:6px;font-size:22px;font-weight:700"><i class="fas fa-phone-alt"></i> +91 8970997979</a>
+      <div style="margin-top:10px"><a href="tel:08243500786" style="color:var(--muted);font-size:14px"><i class="fas fa-phone"></i> 0824-3500786</a></div>
+    </div>
+    <div class="emp-grid">
+      <div class="emp-card"><i class="fas fa-heartbeat" style="color:var(--accent)"></i><h4>Cardiac Emergency</h4><p>Immediate response to heart attacks and arrhythmias with our CCU unit.</p></div>
+      <div class="emp-card"><i class="fas fa-brain" style="color:var(--accent)"></i><h4>Neuro Emergency</h4><p>Stroke response team available 24/7 with CT scanning and neuro ICU support.</p></div>
+      <div class="emp-card"><i class="fas fa-ambulance" style="color:var(--accent)"></i><h4>Trauma Care</h4><p>Advanced trauma bay for road accidents, fractures, burns and all major injuries.</p></div>
+      <div class="emp-card"><i class="fas fa-baby" style="color:var(--accent)"></i><h4>OB Emergency</h4><p>Obstetric emergencies handled by our 24-hour maternity and neonatal care team.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- HEALTH PACKAGES -->
+<div class="page" id="page-health-packages">
+  <div class="page-banner"><div class="container"><h1>Health Packages</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Health Packages</div></div></div>
+  <section><div class="container">
+    <div class="section-title"><div class="pre">Preventive Care</div><h2>Health Checkup Packages</h2><p>Regular health checkups help detect problems early. Choose a package that suits your needs.</p></div>
+    <div class="pkg-grid">
+      <div class="pkg-card"><div class="pkg-head" style="background:#005ca8"><h3>Basic Health Checkup</h3><p>Essential screening for all ages</p></div><div class="pkg-price">&#8377; 999 <small>/ person</small></div><ul><li><i class="fas fa-check"></i> Complete Blood Count (CBC)</li><li><i class="fas fa-check"></i> Blood Sugar (Fasting)</li><li><i class="fas fa-check"></i> Urine Routine &amp; Microscopy</li><li><i class="fas fa-check"></i> Blood Pressure Check</li><li><i class="fas fa-check"></i> BMI Assessment</li><li><i class="fas fa-check"></i> Physician Consultation</li></ul><a class="pkg-btn" onclick="showPage('appointment')">Book Now</a></div>
+      <div class="pkg-card"><div class="pkg-head" style="background:var(--accent)"><h3>Comprehensive Checkup</h3><p>Most popular full body screening</p></div><div class="pkg-price">&#8377; 2,499 <small>/ person</small></div><ul><li><i class="fas fa-check"></i> All Basic tests +</li><li><i class="fas fa-check"></i> Lipid Profile</li><li><i class="fas fa-check"></i> Liver Function Test (LFT)</li><li><i class="fas fa-check"></i> Kidney Function Test (KFT)</li><li><i class="fas fa-check"></i> Thyroid Profile (T3, T4, TSH)</li><li><i class="fas fa-check"></i> ECG + Chest X-Ray</li><li><i class="fas fa-check"></i> USG Abdomen</li></ul><a class="pkg-btn" onclick="showPage('appointment')">Book Now</a></div>
+      <div class="pkg-card"><div class="pkg-head" style="background:#003f78"><h3>Executive Checkup</h3><p>Premium head-to-toe assessment</p></div><div class="pkg-price">&#8377; 4,999 <small>/ person</small></div><ul><li><i class="fas fa-check"></i> All Comprehensive tests +</li><li><i class="fas fa-check"></i> 2D Echo</li><li><i class="fas fa-check"></i> Stress Test (TMT)</li><li><i class="fas fa-check"></i> Pulmonary Function Test</li><li><i class="fas fa-check"></i> Eye &amp; Dental Checkup</li><li><i class="fas fa-check"></i> Cancer Markers (PSA/CA-125)</li><li><i class="fas fa-check"></i> Senior Physician Consultation</li></ul><a class="pkg-btn" onclick="showPage('appointment')">Book Now</a></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- HEALTH CHECKUP -->
+<div class="page" id="page-health-checkup">
+  <div class="page-banner"><div class="container"><h1>Health Checkup</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Health Checkup</div></div></div>
+  <section><div class="container">
+    <div class="section-title"><div class="pre">Preventive Health</div><h2>Health Checkup Services</h2><p>Our preventive health screening programs are designed to detect health issues early when they are most treatable.</p></div>
+    <div class="emp-grid">
+      <div class="emp-card"><i class="fas fa-vial"></i><h4>Laboratory Services</h4><p>State-of-the-art lab with automated analyzers for accurate and fast test results.</p></div>
+      <div class="emp-card"><i class="fas fa-x-ray"></i><h4>Radiology &amp; Imaging</h4><p>Digital X-Ray, Ultrasound, CT Scan and MRI available with expert radiologists.</p></div>
+      <div class="emp-card"><i class="fas fa-heartbeat"></i><h4>Cardiac Screening</h4><p>ECG, 2D Echo, Stress Test and Holter monitoring for comprehensive cardiac assessment.</p></div>
+      <div class="emp-card"><i class="fas fa-eye"></i><h4>Vision &amp; ENT</h4><p>Complete eye examination and ENT health assessment included in executive packages.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a class="btn-primary" onclick="showPage('health-packages')">View Health Packages</a>&nbsp;&nbsp;
+      <a class="btn-primary" style="background:var(--accent)" onclick="showPage('appointment')">Book Checkup</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- BLOG -->
+<div class="page" id="page-blog">
+  <div class="page-banner"><div class="container"><h1>Media &amp; News</h1><div class="breadcrumb"><a onclick="showPage('home')">Home</a><span>&#8250;</span> Media &amp; News</div></div></div>
+  <section><div class="container">
+    <div class="section-title"><div class="pre">Latest Updates</div><h2>News &amp; Health Tips</h2></div>
+    <div class="spec-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="spec-card" style="text-align:left"><div class="img-wrap" style="height:180px"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80" alt=""/></div><div style="padding:20px"><div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:6px">HOSPITAL NEWS</div><h4 style="font-size:15px;font-weight:600;color:var(--primary-dark);margin-bottom:10px;padding:0">Janapriya Hospital Inaugurated at Padil, Mangalore</h4><p style="font-size:13px;color:var(--muted);line-height:1.7">Janapriya Multi-Speciality Hospital was officially inaugurated in 2024, marking a new era of healthcare in the Mangalore region.</p><div style="margin-top:14px;font-size:12px;color:var(--muted)"><i class="fas fa-calendar-alt"></i> January 2024</div></div></div>
+      <div class="spec-card" style="text-align:left"><div class="img-wrap" style="height:180px"><img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&q=80" alt=""/></div><div style="padding:20px"><div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:6px">HEALTH TIPS</div><h4 style="font-size:15px;font-weight:600;color:var(--primary-dark);margin-bottom:10px;padding:0">Importance of Regular Health Checkups</h4><p style="font-size:13px;color:var(--muted);line-height:1.7">Regular preventive health screenings can detect many serious conditions early, improving treatment outcomes.</p><div style="margin-top:14px;font-size:12px;color:var(--muted)"><i class="fas fa-calendar-alt"></i> February 2024</div></div></div>
+      <div class="spec-card" style="text-align:left"><div class="img-wrap" style="height:180px"><img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=400&q=80" alt=""/></div><div style="padding:20px"><div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:6px">AWARENESS</div><h4 style="font-size:15px;font-weight:600;color:var(--primary-dark);margin-bottom:10px;padding:0">Heart Health Awareness Campaign 2024</h4><p style="font-size:13px;color:var(--muted);line-height:1.7">Janapriya Hospital conducted a free cardiac screening camp benefiting over 500 residents of Mangalore.</p><div style="margin-top:14px;font-size:12px;color:var(--muted)"><i class="fas fa-calendar-alt"></i> March 2024</div></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- FOOTER — Gallery section REMOVED -->
+<footer><div class="container"><div class="footer-grid">
+  <div>
+    <div class="footer-logo-text">Janapriya Multi-Speciality Hospital</div>
+    <p class="footer-about">Janapriya Multi Speciality Hospital offers comprehensive healthcare services with state-of-the-art facilities and experienced specialists. Our commitment to excellence ensures personalized care for every patient.</p>
+  </div>
+  <div><div class="footer-title">Quick Links</div><ul class="footer-links">
+    <li><a onclick="showPage('about')">About Us</a></li>
+    <li><a onclick="showPage('find-doctor')">Our Doctors</a></li>
+    <li><a onclick="showPage('specialities')">What We Offer</a></li>
+    <li><a onclick="showPage('home')">Patient Stories</a></li>
+    <li><a onclick="showPage('blog')">News &amp; Updates</a></li>
+    <li><a onclick="showPage('about')">Facilities</a></li>
+  </ul></div>
+  <div><div class="footer-title">Useful Links</div><ul class="footer-links">
+    <li><a onclick="showPage('specialities')">Specialities</a></li>
+    <li><a onclick="showPage('emergency')">Emergency services</a></li>
+    <li><a onclick="showPage('emergency')">Ambulance Services</a></li>
+    <li><a onclick="showPage('empanelments')">Empanelments</a></li>
+    <li><a onclick="showPage('health-checkup')">Diagnostics</a></li>
+  </ul></div>
+  <div><div class="footer-title">Contact Us</div>
+    <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Janapriya Multi-Speciality Hospital, Padil, Mangalore, Karnataka 575007</span></div>
+    <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="/cdn-cgi/l/email-protection#5e333f30393f32312c3b1e343f303f2e2c37273f36312d2e372a3f322d703d3133"><span class="__cf_email__" data-cfemail="385559565f5954574a5d7852595659484a51415950574b48514c59544b165b5755">[email&#160;protected]</span></a></div>
+    <div class="footer-contact-item"><i class="fas fa-phone"></i><span><a href="tel:08243500786">0824-3500786</a> / <a href="tel:+918970997979">+91 8970997979</a></span></div>
+  </div>
+</div></div>
+<div class="footer-bottom">Copyright &copy; 2026 <a onclick="showPage('home')">Janapriya Multi-Speciality Hospital</a>. All rights reserved by <a href="https://www.csloman.com/" target="_blank">Concept Solutions</a>.</div>
+</footer>
+
+<a href="https://wa.me/+918970997979" class="float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ══════════════════════════════
+// ALL 37 SPECIALITIES
+// ══════════════════════════════
+const specialities=[
+  {id:'general-medicine',name:'General Medicine / Consultant Physician',img:'https://www.janapriyahospitals.com/assets/img/speciality/1.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/1.webp',desc:'Comprehensive diagnosis and treatment for a wide range of medical conditions.',services:['Fever & Infections','Diabetes Management','Hypertension Care','Respiratory Conditions','Gastrointestinal Disorders','Neurological Conditions']},
+  {id:'maxillofacial',name:'Maxillofacial, Facial Plastic & Cosmetic Surgery',img:'https://www.janapriyahospitals.com/assets/img/speciality/2.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/2.webp',desc:'Complex surgeries of the face, jaw, mouth, and neck with reconstructive and cosmetic procedures.',services:['Jaw Correction Surgery','Facial Trauma Reconstruction','Cleft Lip & Palate','Dental Implants','TMJ Disorders','Facial Cosmetic Procedures']},
+  {id:'orthopedic',name:'Orthopedic Surgeon',img:'https://www.janapriyahospitals.com/assets/img/speciality/3.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/3.webp',desc:'Diagnosis, treatment, and rehabilitation of conditions affecting the musculoskeletal system.',services:['Joint Replacement Surgery','Arthroscopy','Fracture Management','Sports Injuries','Spine Disorders','Orthopedic Oncology']},
+  {id:'urology',name:'Urologist',img:'https://www.janapriyahospitals.com/assets/img/speciality/4.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/4.webp',desc:'Complete care for conditions of the urinary tract and male reproductive system.',services:['Kidney Stones','Prostate Disorders','Urinary Incontinence','Bladder Conditions','Laparoscopic Urology','Male Reproductive Health']},
+  {id:'gynaecology',name:'Obstetrician & Gynaecologist',img:'https://www.janapriyahospitals.com/assets/img/speciality/5.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/5.webp',desc:"Comprehensive women's healthcare from routine consultations to complex surgeries.",services:['Antenatal Care','Normal & Caesarean Delivery','High-Risk Pregnancy','Laparoscopic Surgery','Infertility Treatment','Menstrual Disorders']},
+  {id:'ent',name:'Otorhinolaryngology / ENT (Ear, Nose & Throat)',img:'https://www.janapriyahospitals.com/assets/img/speciality/6.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/6.webp',desc:'Disorders of the ear, nose, throat using advanced endoscopic and surgical techniques.',services:['Hearing Loss Treatment','Sinusitis','Tonsil & Adenoid Surgery','Nasal Polyps','Voice Disorders','Head & Neck Surgery']},
+  {id:'paediatrics',name:'Paediatrics',img:'https://www.janapriyahospitals.com/assets/img/speciality/7.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/7.webp',desc:'Health and well-being of infants, children, and adolescents.',services:['Newborn Care','Vaccination','Growth & Development','Childhood Infections','Paediatric Nutrition','Adolescent Health']},
+  {id:'neurology',name:'Neurology',img:'https://www.janapriyahospitals.com/assets/img/speciality/8.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/8.webp',desc:'Disorders of the nervous system — brain, spinal cord, and peripheral nerves.',services:['Stroke Management','Epilepsy','Headache Disorders','Multiple Sclerosis',"Parkinson's Disease",'Neuropathy']},
+  {id:'general-surgery',name:'General Surgeon',img:'https://www.janapriyahospitals.com/assets/img/speciality/9.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/9.webp',desc:'Wide range of surgical procedures including emergency, elective and laparoscopic surgeries.',services:['Laparoscopic Surgery','Hernia Repair','Appendectomy','Gallbladder Surgery','Thyroid Surgery','Colon Surgery']},
+  {id:'neurosurgery',name:'Neurosurgery',img:'https://www.janapriyahospitals.com/assets/img/speciality/10.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/10.webp',desc:'Complex brain and spinal surgeries with advanced neuroimaging.',services:['Brain Tumour Surgery','Spinal Surgery','Cerebrovascular Surgery','Trauma Neurosurgery','Hydrocephalus','Peripheral Nerve Surgery']},
+  {id:'plastic-reconstructive',name:'Plastic & Reconstructive Surgery',img:'https://www.janapriyahospitals.com/assets/img/speciality/11.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/11.webp',desc:'Reconstructive and aesthetic surgical procedures for all body areas.',services:['Burn Reconstruction','Scar Revision','Breast Reconstruction','Microsurgery','Cleft Palate','Cosmetic Surgery']},
+  {id:'spine-surgery',name:'Spine Surgery',img:'https://www.janapriyahospitals.com/assets/img/speciality/12.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/12.webp',desc:'Advanced surgical and non-surgical treatments for spinal conditions.',services:['Disc Herniation','Spinal Stenosis','Scoliosis Correction','Minimally Invasive Spine Surgery','Spinal Trauma','Vertebroplasty']},
+  {id:'surgical-oncology',name:'Surgical Oncology',img:'https://www.janapriyahospitals.com/assets/img/speciality/13.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/13.webp',desc:'Surgical management of all types of cancer with multidisciplinary approach.',services:['Cancer Diagnosis & Staging','Tumour Resection','Breast Cancer Surgery','Colorectal Cancer','Head & Neck Cancer','Reconstructive Surgery']},
+  {id:'radiologist',name:'Radiologist',img:'https://www.janapriyahospitals.com/assets/img/speciality/14.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/14.webp',desc:'Advanced diagnostic imaging and interventional radiology services.',services:['X-Ray','CT Scan','MRI','Ultrasound','Interventional Radiology','Mammography']},
+  {id:'orthopedic-oncology',name:'Orthopedic Oncology',img:'https://www.janapriyahospitals.com/assets/img/speciality/15.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/15.webp',desc:'Diagnosis and treatment of bone and soft tissue tumours.',services:['Bone Tumour Surgery','Limb Salvage','Soft Tissue Sarcoma','Bone Cancer','Prosthetic Reconstruction','Post-Surgery Rehab']},
+  {id:'anesthesiology',name:'Anesthesiology & Critical Care',img:'https://www.janapriyahospitals.com/assets/img/speciality/16.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/16.webp',desc:'Expert anesthesia and critical care management for surgical and ICU patients.',services:['General Anesthesia','Regional Anesthesia','ICU Care','Pain Management','Sedation','Post-Op Care']},
+  {id:'paediatric-orthopedics',name:'Paediatric Orthopedics',img:'https://www.janapriyahospitals.com/assets/img/speciality/3.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/3.webp',desc:'Orthopedic conditions specific to infants and children.',services:['Club Foot','Scoliosis','Fractures in Children','Developmental Hip Dysplasia','Limb Deformity','Growth Issues']},
+  {id:'nephrology',name:'Nephrology',img:'https://www.janapriyahospitals.com/assets/img/speciality/4.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/4.webp',desc:'Diagnosis and management of kidney diseases.',services:['Chronic Kidney Disease','Dialysis','Kidney Transplant','Hypertension','Kidney Stones','Glomerulonephritis']},
+  {id:'gastroenterology',name:'Gastroenterology',img:'https://www.janapriyahospitals.com/assets/img/speciality/1.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/1.webp',desc:'Expert care for diseases of the digestive system.',services:['Endoscopy & Colonoscopy','GERD & Acidity','Inflammatory Bowel Disease','Liver Disorders','Pancreatic Conditions','Colorectal Polyps']},
+  {id:'surgical-gastroenterology',name:'Surgical Gastroenterology',img:'https://www.janapriyahospitals.com/assets/img/speciality/9.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/9.webp',desc:'Surgical interventions for conditions of the gastrointestinal tract.',services:['GI Surgery','Liver Surgery','Pancreatic Surgery','Bariatric Surgery','Colorectal Surgery','Laparoscopic GI']},
+  {id:'vascular-surgery',name:'Vascular Surgery',img:'https://www.janapriyahospitals.com/assets/img/speciality/9.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/9.webp',desc:'Management of diseases of the vascular system.',services:['Varicose Veins','Peripheral Arterial Disease','Aortic Aneurysm','Carotid Surgery','Dialysis Access','Venous Ulcers']},
+  {id:'pulmonology',name:'Pulmonology',img:'https://www.janapriyahospitals.com/assets/img/speciality/8.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/8.webp',desc:'Diseases of the respiratory system.',services:['Asthma Management','COPD','Pneumonia','Tuberculosis (TB)','Sleep Apnea','Pulmonary Function Testing']},
+  {id:'medical-oncology',name:'Medical Oncology',img:'https://www.janapriyahospitals.com/assets/img/speciality/13.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/13.webp',desc:'Non-surgical treatment of cancer including chemotherapy and immunotherapy.',services:['Chemotherapy','Immunotherapy','Targeted Therapy','Hormonal Therapy','Cancer Screening','Palliative Care']},
+  {id:'cardiology',name:'Cardiology',img:'https://www.janapriyahospitals.com/assets/img/speciality/16.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/16.webp',desc:'Comprehensive care for heart diseases from prevention to intervention.',services:['Coronary Artery Disease','Heart Failure Management','Echocardiography','Coronary Angiography','Pacemaker Implantation','Cardiac Rehabilitation']},
+  {id:'psychiatry',name:'Psychiatry',img:'https://www.janapriyahospitals.com/assets/img/speciality/8.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/8.webp',desc:'Mental health diagnosis and treatment with compassionate care.',services:['Depression & Anxiety','Bipolar Disorder','Schizophrenia','Addiction Treatment','Child Psychiatry','Counselling']},
+  {id:'cardiothoracic',name:'Cardiothoracic Surgery',img:'https://www.janapriyahospitals.com/assets/img/speciality/16.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/16.webp',desc:'Surgery on the heart, lungs and chest cavity.',services:['Open Heart Surgery','Bypass Surgery','Valve Replacement','Lung Surgery','Chest Wall Surgery','Thoracoscopy']},
+  {id:'dermatology',name:'Dermatology',img:'https://www.janapriyahospitals.com/assets/img/speciality/6.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/6.webp',desc:'All skin, hair, and nail conditions — medical and aesthetic.',services:['Skin Infections','Psoriasis & Eczema','Acne Treatment','Hair Loss','Skin Allergy','Laser & Cosmetic Treatments']},
+  {id:'plastic-cosmetic',name:'Plastic and Cosmetic Surgery',img:'https://www.janapriyahospitals.com/assets/img/speciality/11.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/11.webp',desc:'Aesthetic and reconstructive procedures for enhancement and restoration.',services:['Rhinoplasty','Liposuction','Breast Augmentation','Face Lift','Body Contouring','Skin Rejuvenation']},
+  {id:'gynaec-oncology',name:'Gynaec-Oncology',img:'https://www.janapriyahospitals.com/assets/img/speciality/5.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/5.webp',desc:'Surgical and medical management of gynaecological cancers.',services:['Cervical Cancer','Ovarian Cancer','Uterine Cancer','Vulvar Cancer','Staging Surgery','Chemotherapy']},
+  {id:'rheumatology',name:'Rheumatology',img:'https://www.janapriyahospitals.com/assets/img/speciality/1.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/1.webp',desc:'Musculoskeletal and autoimmune diseases.',services:['Rheumatoid Arthritis','Lupus','Gout','Osteoporosis','Spondylitis','Vasculitis']},
+  {id:'paediatric-surgeon',name:'Paediatric Surgeon',img:'https://www.janapriyahospitals.com/assets/img/speciality/7.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/7.webp',desc:'Surgical care for infants, children, and adolescents.',services:['Paediatric Laparoscopy','Hernia in Children','Appendectomy','Circumcision','Hydrocele','Neonatal Surgery']},
+  {id:'ophthalmology',name:'Ophthalmology',img:'https://www.janapriyahospitals.com/assets/img/speciality/6.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/6.webp',desc:'Comprehensive eye care from routine testing to complex surgery.',services:['Cataract Surgery','Glaucoma Treatment','Retina Disorders','LASIK Consultation','Diabetic Eye Care','Pediatric Ophthalmology']},
+  {id:'hand-micro',name:'Hand & Micro Surgery',img:'https://www.janapriyahospitals.com/assets/img/speciality/3.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/3.webp',desc:'Specialized surgery for hand, wrist, and microsurgical reconstruction.',services:['Hand Fractures','Carpal Tunnel','Tendon Repair','Microsurgery','Replantation','Hand Trauma']},
+  {id:'haematology',name:'Haematology',img:'https://www.janapriyahospitals.com/assets/img/speciality/13.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/13.webp',desc:'Blood disorders and haematological malignancies including bone marrow transplant.',services:['Anaemia','Leukaemia','Lymphoma','Bone Marrow Transplant','Blood Clotting Disorders','Haemophilia']},
+  {id:'dentistry',name:'Department of Dentistry',img:'https://www.janapriyahospitals.com/assets/img/speciality/2.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/2.webp',desc:'Comprehensive dental care for all ages.',services:['Tooth Extraction','Root Canal','Dental Implants','Orthodontics','Teeth Whitening','Paediatric Dentistry']},
+  {id:'endocrinology',name:'Endocrinology',img:'https://www.janapriyahospitals.com/assets/img/speciality/1.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/1.webp',desc:'Hormonal disorders and metabolic conditions.',services:['Diabetes','Thyroid Disorders','Obesity','Adrenal Disorders','Growth Disorders','Osteoporosis']},
+  {id:'podiatry',name:'Podiatry (Diabetic Foot)',img:'https://www.janapriyahospitals.com/assets/img/speciality/4.webp',icon:'https://www.janapriyahospitals.com/assets/img/speciality/icons/4.webp',desc:'Specialized care for foot and ankle conditions, especially diabetic foot.',services:['Diabetic Foot Ulcers','Foot Deformities','Ingrown Toenails','Heel Pain','Foot Infections','Orthotics']}
+];
+
+// ══════════════════════════════
+// ALL REAL DOCTORS
+// ══════════════════════════════
+const doctors=[
+  {id:6119,name:'Dr. Aneesha M Ichlangod',role:'Consultant - Ophthalmologist',qual:'DO, DNB Comprehensive, Medical Retina, Cataract',spec:'ophthalmology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742469506_c816a82c7fa7a4b7d04f.webp'},
+  {id:6120,name:'Dr. Arvind Rai',role:'Consultant - Diabetic Foot & Ankle Surgeon',qual:'MBBS, MS (Gen Surgery) CCMAST, FDFS',spec:'podiatry',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742470189_b286a45eac9939f2c7d0.webp'},
+  {id:6121,name:'Dr. Shaheer V.K',role:'Consultant Neurologist',qual:'MBBS, MD (General Medicine), DrNB (Neurology)',spec:'neurology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742470378_97238abeac40bcdfcbdc.webp'},
+  {id:6122,name:'Dr. Shahina Begum',role:'Consultant - Obstetrician & Gynaecologist',qual:'MBBS, MS (OBG)',spec:'gynaecology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742470543_8b28871bcbfd95cf14c7.webp'},
+  {id:6123,name:'Dr. Sudheer K',role:'Consultant - Surgical Gastroenterologist',qual:'MBBS, MS, MCh (Surgical Gastroenterology)',spec:'surgical-gastroenterology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742470767_6dd6639df38d9a73b6b0.webp'},
+  {id:6124,name:'Dr. Anup Itihas',role:'Consultant - Paediatrician & Neonatologist',qual:'MBBS, MD, FNNF (Neonatology)',spec:'paediatrics',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742471200_3b690ba850d417f3912b.webp'},
+  {id:6125,name:'Dr. Hassan Mubarak',role:'Consultant - Physician & Intensivist',qual:'MBBS, MD, IDCCM',spec:'general-medicine',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742471459_36895986c86f4a232348.webp'},
+  {id:6126,name:'Dr. Kavitha D Souza',role:'Consultant - Obstetrician & Gynaecologist',qual:'MBBS, MD',spec:'gynaecology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762149297_49556e00871af59d2c1d.webp'},
+  {id:6127,name:'Dr. Ashwin S.P',role:'Consultant - Nephrologist',qual:'MBBS, MD, DM, Nephrology',spec:'nephrology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742615325_ef86b58589c5e652f272.webp'},
+  {id:6128,name:'Dr. Riffat Abdul Aziz',role:'Consultant - Gastroenterologist',qual:'MBBS, MD - Internal Medicine, DNB - Gastroenterology',spec:'gastroenterology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742615546_68bb61c308ecbe24a87c.webp'},
+  {id:6129,name:'Dr. Rohit Pai',role:'Consultant - Neurologist',qual:'MBBS, MD (Medicine), DM (Neurology)',spec:'neurology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742615710_f4528215c36c6665d99c.webp'},
+  {id:6130,name:'Dr. Shreyas NM',role:'Consultant - Urologist',qual:'MBBS, MS (Gen Surg), Mch Urology',spec:'urology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742615946_df7201702657d4b90d57.webp'},
+  {id:6131,name:'Dr. Fathima Ismath',role:'Consultant - Obstetrician & Gynaecologist, Laparoscopic Surgeon',qual:'MBBS, MS (OBG), FMIS',spec:'gynaecology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742616265_39bbdb9f97beb3399d59.webp'},
+  {id:6133,name:'Dr. Moideen Nafseer',role:'Consultant - Urologist',qual:'MBBS, MS (Surgery) DNB (urology) FAGE, FMAS',spec:'urology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742616790_97db4b534321880ab165.webp'},
+  {id:6134,name:'Dr. Rachan Amin',role:'Consultant - Anesthesiologist, Pain Management Specialist',qual:'MBBS, MD - Anaesthesiology',spec:'anesthesiology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742618038_df5ce31f9a3c84d255a3.webp'},
+  {id:6135,name:'Dr. Noor Mohammed',role:'Consultant - Surgical Oncologist',qual:'MBBS, MS (Gen Surg.), DND (Surgical Onco)',spec:'surgical-oncology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742618339_3b9bcf7b19ffa01fca84.webp'},
+  {id:6136,name:'Dr. Arvind Bhat',role:'Consultant - Surgical Oncologist',qual:'MBBS, MS, DrNb (Surgical Oncologist)',spec:'surgical-oncology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742618651_7a5554a724414d184494.webp'},
+  {id:6137,name:'Dr. Anjan Kumar A N',role:'Consultant - ENT Surgeon',qual:'MBBS, MS, DNB (ENT)',spec:'ent',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742618942_6a11084e96c4cc5e6136.webp'},
+  {id:6138,name:'Dr. Madhukar M',role:'Consultant - ENT Surgeon',qual:'MBBS, MS (ENT)',spec:'ent',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742619146_eee37a520763b22e63cf.webp'},
+  {id:6139,name:'Dr. Pramod Shetty',role:'Consultant - Ophthalmologist',qual:'MBBS, MS, Fellowship in Vitreoretina Surgery',spec:'ophthalmology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762235092_53a0dee534536e38ade9.webp'},
+  {id:6140,name:'Dr. Suhitha G',role:'Consultant - Paediatric Surgeon',qual:'MCh - Paediatric Surgery, MBBS, MS - General Surgery',spec:'paediatric-surgeon',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742619467_282719f36f4e10fdde4f.webp'},
+  {id:6141,name:'Dr. Rajesh Krishna',role:'Consultant - Haematologist & Bone Marrow Transplant Physician',qual:'MBBS, MD (Gen. Medicine), MRCP (UK)',spec:'haematology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742619691_972b27599ac58d1b8366.webp'},
+  {id:6142,name:'Dr. Mohammad Nuhman',role:'Consultant - Orthopaedic Surgeon',qual:'MBBS, MS Ortho (Gold Medalist)',spec:'orthopedic',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742620089_98897baa8b2cabbced81.webp'},
+  {id:6143,name:'Dr. Kirash Parthipady',role:'Consultant - Facial Plastic & Cosmetic Surgeon',qual:'MDS (OMFS) AFCS',spec:'maxillofacial',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742620333_bc90591dfb2df8b8cd39.webp'},
+  {id:6144,name:'Dr. Hifzur Rehman',role:'Consultant - Physician & Diabetologist',qual:'MBBS, MD (Internal Medicine)',spec:'general-medicine',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742620598_4330dc342d04c54b18d1.webp'},
+  {id:6145,name:'Dr. Mariam Anjum Ifthikar',role:'Mch Gynaecologic Oncology',qual:'MBBS, MS (OBG) FAMS, PGDCR',spec:'gynaec-oncology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742620902_8215de2b10ef5f7a5e17.webp'},
+  {id:6146,name:'Dr. Arjun Shetty',role:'Consultant Neurosurgeon',qual:'MBBS, MS, Mch (Neuro)',spec:'neurosurgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742621347_fa890b97c86d199c31cd.webp'},
+  {id:6147,name:'Dr. Jayatheertha Joshi',role:'Consultant - Paediatric Surgeon',qual:'MBBS, MS (General Surgery), M.ch (Paediatric Surgery)',spec:'paediatric-surgeon',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742621525_60f3be9d89c68948bcb7.webp'},
+  {id:6148,name:'Dr. Najeeb Behzad Mohammed',role:'Consultant - Medical Oncologist',qual:'MBBS, MD General Medicine, DM Medical Oncology',spec:'medical-oncology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742621793_2422009642b81d02106a.webp'},
+  {id:6149,name:'Dr. Mahamood Aseef',role:'Consultant - Plastic & Reconstructive Surgeon',qual:'MBBS, DNB, MCh (Plastic & Reconstructive Surgery)',spec:'plastic-reconstructive',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742622257_6c435d9171cc57110990.webp'},
+  {id:6150,name:'Dr. Sana Aboobaker',role:'Consultant ENT Surgeon, Fellowship in Cochlear Implant Surgery',qual:'M.B.B.S, M.S (ENT)',spec:'ent',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742622632_9d4f0e64c6fa374acf39.webp'},
+  {id:6151,name:'Dr. Nandu Nair',role:'Consultant Physician & Pulmonologist',qual:'MBBS, MD (RESPIRATORY MEDICINE)',spec:'pulmonology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742622904_06389f9dc86daa7a6c5b.webp'},
+  {id:6152,name:'Dr. Santhosh Babu',role:'Consultant - Orthopaedic & Spine Surgeon',qual:'MBBS, MS (Ortho)',spec:'spine-surgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742624267_139a27c4439b762f427a.webp'},
+  {id:6153,name:'Dr. Shrihari Rao M',role:'Consultant - Orthopaedic & Spine Surgeon',qual:'MBBS, Dip. Ortho, DNB Ortho',spec:'spine-surgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742624637_d153b4f7288a454e2a98.webp'},
+  {id:6154,name:'Dr. Ashraf Ahmed',role:'Consultant - Paediatric Surgeon',qual:'MBBS, MS (General Surgery), M.ch (Paediatric Surgery)',spec:'paediatric-surgeon',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742639334_a0da94bc0e68846d0be8.webp'},
+  {id:6155,name:'Dr. Latheesh Leo',role:'Consultant - Hand and Micro Surgeon',qual:'MBBS, MS (Orthopedics), DNB (Orthopedics)',spec:'hand-micro',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742639891_eae141a18fda1ae3c6c2.webp'},
+  {id:6156,name:'Dr. Trivikram',role:'Consultant - Orthopaedic Surgeon',qual:'MBBS, MS (Ortho), MRCS (Edinburgh)',spec:'orthopedic',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742640222_b451c91937fe1e54593e.webp'},
+  {id:6158,name:'Dr. Narasimha Pai',role:'Consultant - Cardiologist',qual:'MBBS, MD, DM, DNB, FICC, FACC, FESC',spec:'cardiology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742640965_5c01348e0d453cf293c9.webp'},
+  {id:6159,name:'Dr. Mohammed Imdad',role:'Consultant - Aneshtesiologist & Intensivist',qual:'MBBS, DNB, FCCM',spec:'anesthesiology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742641474_865dcd674e86afa7ba57.webp'},
+  {id:6160,name:'Dr. Nikhil Shetty',role:'Consultant Plastic & Reconstructive Surgeon',qual:'MBBS, DNB, MCH',spec:'plastic-reconstructive',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742642100_12b44ed731e0d39de2ff.webp'},
+  {id:6161,name:'Dr. Vimala Christina Colaco K',role:'Consultant - Neurologist',qual:'MBBS, MD, DM Neurology',spec:'neurology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742642496_95cd863666eea5f9d0f1.webp'},
+  {id:6162,name:'Dr. Gangarathna Krishna',role:'Consultant - Rheumatologist',qual:'MBBS, MRCP Rheumatology, CCT in MD & Rheumatology',spec:'rheumatology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762163419_ea3fb0eabb4a0f241b85.webp'},
+  {id:6163,name:'Dr. Manjunath J',role:'Consultant - Nephrologist',qual:'MBBS, MD, DM, Nephrology',spec:'nephrology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762159040_206a59f25fffea132d38.webp'},
+  {id:6164,name:'Dr. Shrinath P Shetty',role:'Consultant - Endocrinologist',qual:'MBBS, MD, DM (CMC Vellore)',spec:'endocrinology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742643728_1d1e222dcd537b680fd5.webp'},
+  {id:6165,name:'Dr. Avinash J',role:'Consultant - Urologist, Andrologist, Laparoscopic Surgeon',qual:'MBBS, MS (Gen Surg), Mch Urology',spec:'urology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742644170_2e8c47f06e5b33b60c1b.webp'},
+  {id:6166,name:'Dr. Vidya Sharada Bhat',role:'Consultant - Surgical Gastroenterologist',qual:'MBBS, MS, DNB, MCh (Surgical Gastroenterology)',spec:'surgical-gastroenterology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742704733_d8f2dd5fa3a3d82f3a39.webp'},
+  {id:6167,name:'Dr. Varun Shetty',role:'Consultant - Paediatric Orthopaedic Surgeon',qual:'MBBS, MS (Ortho), FPO (MUHS)',spec:'paediatric-orthopedics',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742704985_2e3ac15c909d427da3f6.webp'},
+  {id:6168,name:'Dr. Anitha S',role:'Consultant - Obstetrician & Gynaecologist',qual:'MBBS, MS (OBG)',spec:'gynaecology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742705123_f8703fc5ce7b033974b0.webp'},
+  {id:6169,name:'Dr. Suresh Karanth',role:'Consultant Haematologist and Haemato Oncologist',qual:'MBBS, MD, DNB',spec:'haematology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742705298_caa8ea34618afdcb969e.webp'},
+  {id:6170,name:'Dr. Clinton Castelino',role:'Psychiatrist and Counsellor',qual:'MBBS MD (Psychiatry)',spec:'psychiatry',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742705603_5170850525b8b8d03a4d.webp'},
+  {id:6171,name:'Dr. Harshitha Kumari',role:'Consultant - Obstetrician & Gynaecologist',qual:'MBBS, MS',spec:'gynaecology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742705786_9700f2c2a577f46e5ba3.webp'},
+  {id:6172,name:'Dr. Sahana G Baliga',role:'Consultant - Rheumatologist',qual:'MBBS, MD, DrNB, MRCP, Clinical Immunology & Rheumatology',spec:'rheumatology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742705911_e78aead52ff186eeee75.webp'},
+  {id:6173,name:'Dr. Chaithra K Bhat',role:'Consultant - Cardiothoracic & Vascular Surgeon',qual:'MBBS, DNB General Surgery, MCh CTVS',spec:'cardiothoracic',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742706107_61a5c6fcd11986846bf2.webp'},
+  {id:6174,name:'Dr. Deekshith RM',role:'Consultant - ENT Surgeon, Fellowship in Implantation Otology',qual:'MBBS, MS (ENT)',spec:'ent',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742706775_1b9f9bf60a4a4f01fe9e.webp'},
+  {id:6175,name:'Dr. Nagbhushan Hegde',role:'Consultant Dermatologist',qual:'MBBS, MD (Dermatology, Venereology & Leprosy)',spec:'dermatology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742707065_95bc602933841b37f60d.webp'},
+  {id:6176,name:'Dr. Ditesh M',role:'Consultant - Cardiologist',qual:'MBBS, MD, FAGE, DNB',spec:'cardiology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762160249_dc49ce3b9353f37fb16c.webp'},
+  {id:6177,name:'Dr. Irfan KM',role:'Consultant Pulmonologist',qual:'MBBS, MD (RESPIRATORY MEDICINE)',spec:'pulmonology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742707457_d22c55f08f100721676b.webp'},
+  {id:6178,name:'Dr. Guruprasad',role:'Consultant - Medical Oncologist',qual:'MBBS, MD General Medicine, DM Medical Oncology',spec:'medical-oncology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742707654_14bac35291312e3992d5.webp'},
+  {id:6179,name:'Dr. Gurunandan',role:'Consultant - Vascular Surgeon',qual:'MBBS, MS, DNB (Peripheral Vascular Surgery)',spec:'vascular-surgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742707812_ef317b3b0dfb92d7c743.webp'},
+  {id:6180,name:'Dr. Deepak Suraparaju',role:'Consultant - Neurosurgeon',qual:'MBBS, DNB, FRCS, FEBNS',spec:'neurosurgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742707977_75fdc8e44ea111e3ba88.webp'},
+  {id:6181,name:'Dr. Ahris VF',role:'Consultant - General Surgeon',qual:'MBBS, MS (Gen. Surg)',spec:'general-surgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742708273_df5ffe70ffd249de49ad.webp'},
+  {id:6182,name:'Dr. Hyder',role:'Consultant - Gastroenterologist',qual:'MBBS, MD - Internal Medicine, DNB - Gastroenterology',spec:'gastroenterology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742709134_0223e736249c355bf1be.webp'},
+  {id:6183,name:'Dr. S. S. Honnani',role:'Consultant - Surgical Gastroenterologist',qual:'MBBS, MS, DNB, MCh (Surgical Gastroenterology)',spec:'surgical-gastroenterology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742709406_c11991f581f35f864ac8.webp'},
+  {id:6184,name:'Dr. Mohammad Afhar',role:'Consultant - Dental Surgeon',qual:'BDS, MDS',spec:'dentistry',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742709674_f3d8477bffc42843785c.webp'},
+  {id:6185,name:"Dr. James D'silva",role:'Consultant - Cosmetic, Hand & Reconstructive Plastic Surgeon',qual:'M.S (GEN. SURG), M.CH. (PLASTIC), DNB (PLASTIC)',spec:'plastic-cosmetic',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742711498_895c0350c31df2243da3.webp'},
+  {id:6186,name:'Dr. Navneeth Kamath',role:'Consultant - Orthopaedic Oncosurgeon',qual:'MBBS, MS (Ortho), HBNI - Orthopaedic Oncology',spec:'orthopedic-oncology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742711807_05a225e617f1f0b1c158.webp'},
+  {id:6187,name:'Dr. Mohan Thomas',role:'Consultant - Cosmetic Surgeon & Facial Plastic Surgeon',qual:'M.D. (USA), FACS (USA)',spec:'plastic-cosmetic',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762161160_6a92c0ba38e71602ab3e.webp'},
+  {id:6188,name:'Dr. Keshav Prasad',role:'Consultant - Senior Consultant Surgeon',qual:'MS, Dip.NB(Gen Surg), FMAS, FIAGES',spec:'general-surgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742713688_0810d8fb665c22b6abd6.webp'},
+  {id:6189,name:'Dr. Likith Rai',role:'Consultant - General, Laparoscopic & Endoscopic Surgeon',qual:'MBBS, MS (Gen. Surg), FMAS',spec:'general-surgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742713862_0d0a086b85f7776cec75.webp'},
+  {id:6190,name:'Dr. Geover Joslen Lobo',role:'Consultant - Neurosurgeon',qual:'MBBS, MS (Gen. Surgery), M.ch Neurosurgery',spec:'neurosurgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742714039_f627ffb7a7ef0ee9c0b9.webp'},
+  {id:6191,name:'Dr. Rajesh M',role:'Consultant - Psychiatry & Neuropsychiatrist',qual:'MBBS, MD, (PhD)',spec:'psychiatry',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742714343_e619f910a2cd6b61243b.webp'},
+  {id:6192,name:'Dr. Abdul Basheer V.K',role:'Consultant - Orthopaedic Surgeon',qual:'MBBS, D-Ortho, M.S Ortho (Manipal), MCCP',spec:'orthopedic',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1742714673_a52250fd2303cc7f74b7.webp'},
+  {id:6193,name:'Dr. Shahrukh Abdulla',role:'Consultant Orthopedic',qual:'MBBS, MS (ORTHO)',spec:'orthopedic',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762143382_9e101efd83ccdf3b690c.webp'},
+  {id:6194,name:'Dr. Mehathab Bava',role:'Consultant - Radiologist',qual:'MBBS, MD Radiology',spec:'radiologist',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1759824960_79531bfffbb366fc9480.jpg'},
+  {id:6195,name:'Dr. Ayisha Kasim',role:'Consultant - Obstetrician & Gynaecologist',qual:'MBBS, MD',spec:'gynaecology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/doctor.png'},
+  {id:6196,name:'Dr. Pavman P.S',role:'Consultant - Neurologist',qual:'MBBS, MD (Medicine), DM (Neurology)',spec:'neurosurgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762152280_3e19ccaa5996d70bd029.webp'},
+  {id:6197,name:'Dr. Rakshith Shetty',role:'Consultant Neurosurgeon',qual:'MBBS, Mch (NIMHANS)',spec:'neurosurgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762153415_1d41f01eb49db1753df6.webp'},
+  {id:6198,name:'Dr. Kishore Shetty',role:'Consultant Neurosurgeon',qual:'MBBS, MS, MCh',spec:'neurosurgery',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762153617_ba3b8e1a9996452dc70c.webp'},
+  {id:6199,name:'Dr. Nikil Shetty',role:'Consultant - Plastic & Reconstructive Surgeon',qual:'MBBS, DNB, MCh (Plastic & Reconstructive Surgery)',spec:'plastic-reconstructive',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762154034_3bcbfa3913f2a2300523.webp'},
+  {id:6200,name:'Dr. Raif Abbas Rasheed',role:'Consultant - Radiologist',qual:'MBBS, MD Radiology',spec:'radiologist',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/doctor.png'},
+  {id:6202,name:'Dr. Haisam Bin Abdul Kader',role:'Consultant - Interventional Nephrologist',qual:'MBBS, MD, DrnB Nephrology',spec:'nephrology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/1762158851_7d65bf013e921c2d5a25.webp'},
+  {id:6203,name:'Dr. H. Anchitha',role:'Consultant Dermatologist',qual:'MBBS, MD (Dermatology, Venereology & Leprosy)',spec:'dermatology',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/doctor.png'},
+  {id:6204,name:'Dr. Ishrat U.K',role:'Consultant - Pedodontist',qual:'BDS, MDS',spec:'dentistry',img:'https://www.janapriyahospitals.com/jph-admin//public/images/doctors/doctor.png'}
+];
+
+const FALLBACK_IMG='https://www.janapriyahospitals.com/jph-admin//public/images/doctors/doctor.png';
+
+// ══ PAGE ROUTING ══
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const t=document.getElementById('page-'+id);
+  if(t){t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navBtns').classList.remove('open');
+  if(id==='find-doctor') renderDoctors();
+}
+
+// ══ BUILD MEGA MENU ══
+function buildMegaMenu(){
+  const container=document.getElementById('megaMenuLinks');
+  if(!container)return;
+  container.innerHTML=specialities.map(s=>`<a onclick="showSpecDetail('${s.id}')">${s.name}</a>`).join('');
+}
+
+// ══ SPEC GRIDS ══
+function buildSpecGrid(containerId,limit){
+  const c=document.getElementById(containerId);if(!c)return;
+  const list=limit?specialities.slice(0,limit):specialities;
+  c.innerHTML=list.map(s=>`
+    <div class="spec-card" onclick="showSpecDetail('${s.id}')">
+      <div class="img-wrap">
+        <img src="${s.img}" alt="${s.name}" onerror="this.style.display='none'"/>
+        <div class="spec-icon"><img src="${s.icon}" alt="" onerror="this.style.visibility='hidden'"/></div>
+      </div>
+      <h4>${s.name}</h4>
+    </div>`).join('');
+}
+
+function showSpecDetail(id){
+  const s=specialities.find(x=>x.id===id);if(!s)return;
+  document.getElementById('specDetailTitle').textContent=s.name;
+  document.getElementById('specDetailBreadcrumb').textContent=s.name;
+  document.getElementById('specDetailContent').innerHTML=`
+    <img src="${s.img}" class="spec-img" alt="${s.name}" onerror="this.style.display='none'"/>
+    <h2>${s.name}</h2><p>${s.desc}</p>
+    <h3>Services Offered</h3>
+    <ul>${s.services.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <p>Our specialists work closely with other departments for comprehensive, multidisciplinary care tailored to each patient's unique needs.</p>
+    <div style="margin-top:24px"><a class="btn-primary" onclick="showPage('appointment')">Book Appointment</a></div>`;
+  document.getElementById('specSidebarList').innerHTML=specialities.map(x=>
+    `<li><a onclick="showSpecDetail('${x.id}')" class="${x.id===id?'active':''}">${x.name}</a></li>`).join('');
+  showPage('spec-detail');
+}
+
+// ══ DOCTOR SELECTS ══
+function buildSpecSelects(){
+  const specIds=new Set(doctors.map(d=>d.spec));
+  const rel=specialities.filter(s=>specIds.has(s.id));
+  ['homeSpecSelect','fdSpecSelect','cf-dept','af-spec','pop-spec'].forEach(selId=>{
+    const el=document.getElementById(selId);if(!el)return;
+    const isAll=['homeSpecSelect','fdSpecSelect','pop-spec'].includes(selId);
+    el.innerHTML=`<option value="">${isAll?'All Specialities':'Select Speciality'}</option>`;
+    rel.forEach(s=>{el.innerHTML+=`<option value="${s.id}">${s.name}</option>`;});
+  });
+}
+
+function filterHomeDoc(){
+  const spec=document.getElementById('homeSpecSelect').value;
+  const dd=document.getElementById('homeDocSelect');
+  dd.innerHTML='<option value="">All Doctors</option>';
+  doctors.filter(d=>!spec||d.spec===spec).forEach(d=>{dd.innerHTML+=`<option value="${d.id}">${d.name}</option>`;});
+}
+function filterDoctors(){
+  const spec=document.getElementById('fdSpecSelect').value;
+  const dd=document.getElementById('fdDocSelect');
+  dd.innerHTML='<option value="">All Doctors</option>';
+  doctors.filter(d=>!spec||d.spec===spec).forEach(d=>{dd.innerHTML+=`<option value="${d.id}">${d.name}</option>`;});
+}
+function filterPopupDoctors(){
+  const spec=document.getElementById('pop-spec').value;
+  const dd=document.getElementById('pop-doc');
+  dd.innerHTML='<option value="">Select Doctor</option>';
+  doctors.filter(d=>!spec||d.spec===spec).forEach(d=>{dd.innerHTML+=`<option value="${d.id}">${d.name}</option>`;});
+}
+function renderDoctors(){
+  const spec=document.getElementById('fdSpecSelect')?.value||'';
+  const docId=parseInt(document.getElementById('fdDocSelect')?.value)||0;
+  let filtered=doctors;
+  if(spec) filtered=filtered.filter(d=>d.spec===spec);
+  if(docId) filtered=filtered.filter(d=>d.id===docId);
+  const grid=document.getElementById('doctorGrid');if(!grid)return;
+  if(!filtered.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)"><i class="fas fa-user-md" style="font-size:48px;opacity:.3;display:block;margin-bottom:16px"></i>No doctors found.</div>';return;}
+  grid.innerHTML=filtered.map(d=>{
+    const specName=specialities.find(s=>s.id===d.spec)?.name||d.spec;
+    return `<div class="doctor-card-big">
+      <img class="doc-img" src="${d.img}" alt="${d.name}" onerror="this.src='${FALLBACK_IMG}'"/>
+      <div class="doc-body">
+        <h4>${d.name}</h4>
+        <div class="role">${d.role}</div>
+        <div class="qual">${d.qual}</div>
+        <span class="spec-tag">${specName}</span>
+        <a class="doc-book" href="https://www.janapriyahospitals.com/book-an-appointment?doctor=${d.id}" target="_blank">Book Appointment</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══ FORMS ══
+function submitContactForm(){
+  if(!document.getElementById('cf-fname').value.trim()||!document.getElementById('cf-phone').value.trim()||!document.getElementById('cf-msg').value.trim()){alert('Please fill in all required fields.');return;}
+  document.getElementById('contactSuccess').style.display='block';
+  ['cf-fname','cf-lname','cf-phone','cf-email','cf-msg'].forEach(id=>document.getElementById(id).value='');
+}
+function submitApptForm(){
+  if(!document.getElementById('af-fname').value.trim()||!document.getElementById('af-phone').value.trim()||!document.getElementById('af-date').value||!document.getElementById('af-spec').value){alert('Please fill in all required fields.');return;}
+  document.getElementById('apptSuccess').style.display='block';
+  ['af-fname','af-lname','af-phone','af-email','af-date','af-msg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('af-spec').value='';document.getElementById('af-time').value='';
+}
+
+// ══ POPUP MODAL ══
+function closePopup(){
+  document.getElementById('apptPopup').classList.remove('show');
+}
+function submitPopupForm(){
+  const name=document.getElementById('pop-name').value.trim();
+  const phone=document.getElementById('pop-phone').value.trim();
+  if(!name||!phone){alert('Please enter your name and mobile number.');return;}
+  document.getElementById('popupSuccess').style.display='block';
+  setTimeout(()=>closePopup(),2500);
+}
+// Show popup after 3 seconds
+setTimeout(()=>{
+  document.getElementById('apptPopup').classList.add('show');
+},3000);
+// Close on overlay click
+document.getElementById('apptPopup').addEventListener('click',function(e){
+  if(e.target===this) closePopup();
+});
+
+// ══ VIDEO MUTE ══
+function toggleMute(){
+  const v=document.getElementById('heroVideo');
+  const i=document.getElementById('muteIcon');
+  v.muted=!v.muted;
+  i.className=v.muted?'fas fa-volume-mute':'fas fa-volume-up';
+}
+
+// ══ TESTIMONIALS ══
+let testiIdx=0;
+const testiTrack=document.getElementById('testiTrack');
+const testiDots=document.querySelectorAll('.testi-dot');
+function goTesti(i){
+  testiIdx=i%testiDots.length;
+  const w=testiTrack.parentElement.offsetWidth;
+  const cardW=window.innerWidth<=700?w:w/2+12;
+  testiTrack.style.transform=`translateX(-${testiIdx*cardW*2}px)`;
+  testiDots.forEach((d,j)=>d.classList.toggle('active',j===testiIdx));
+}
+testiDots.forEach(d=>d.addEventListener('click',()=>goTesti(+d.dataset.i)));
+setInterval(()=>goTesti(testiIdx+1),6000);
+
+// ══ MOBILE NAV ══
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('navBtns').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links > li > a').forEach(a=>{
+  a.addEventListener('click',function(){
+    if(window.innerWidth<=900&&(this.parentElement.querySelector('.dropdown')||this.parentElement.querySelector('.mega-dropdown'))){
+      this.parentElement.classList.toggle('mob-open');
+    }
+  });
+});
+
+// Re-process Instagram embeds when Empanelments page becomes active
+(function(){
+  var empPage = document.getElementById('page-empanelments');
+  if(empPage){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        if(m.target.classList.contains('active')){
+          setTimeout(function(){
+            if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+          }, 350);
+        }
+      });
+    }).observe(empPage, {attributes:true, attributeFilter:['class']});
+  }
+})();
+</script>
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
